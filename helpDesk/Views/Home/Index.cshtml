@@ -1,0 +1,38 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h2>Dashboard</h2>
+<p class="sub">Where support requests stand right now.</p>
+
+<div class="stats">
+    <div class="stat open"><b>@Model.Open</b><span>Open</span></div>
+    <div class="stat prog"><b>@Model.InProgress</b><span>In progress</span></div>
+    <div class="stat done"><b>@Model.Resolved</b><span>Resolved</span></div>
+    <div class="stat closed"><b>@Model.Closed</b><span>Closed</span></div>
+</div>
+
+<h3>Needs attention</h3>
+@if (!Model.NeedsAttention.Any())
+{
+    <p class="sub">No high-priority tickets are waiting. Nice work.</p>
+}
+else
+{
+    <div class="tbl">
+        <table>
+            <thead><tr><th>ID</th><th>Subject</th><th>Priority</th><th>Assigned to</th></tr></thead>
+            <tbody>
+                @foreach (var t in Model.NeedsAttention)
+                {
+                    <tr>
+                        <td>#@t.Id</td>
+                        <td><a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.Id">@t.Subject</a></td>
+                        <td><span class="tag p-@t.Priority.ToString().ToLower()">@t.Priority.GetDisplayName()</span></td>
+                        <td>@(t.Technician?.FullName ?? "Unassigned")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

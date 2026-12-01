@@ -1,0 +1,101 @@
+﻿@model Ticket
+@{
+    ViewData["Title"] = $"#{Model.Id} {Model.Subject}";
+    var technicians = (List<AppUser>)ViewBag.Technicians;
+}
+<h2>#@Model.Id @Model.Subject</h2>
+<p class="sub">
+    <span class="tag s-@Model.Status.ToString().ToLower()">@Model.Status.GetDisplayName()</span>
+    <span class="tag p-@Model.Priority.ToString().ToLower()">@Model.Priority.GetDisplayName()</span>
+</p>
+
+<div class="cols">
+    <div>
+        <div class="panel">
+            <h3>Issue</h3>
+            <p>@Model.Description</p>
+        </div>
+
+        <div class="panel">
+            <h3>Resolution record</h3>
+
+            @if (!Model.Comments.Any())
+            {
+                <p class="sub">No steps recorded yet. Add the first troubleshooting step below.</p>
+            }
+            else
+            {
+                <ul class="log">
+                    @foreach (var c in Model.Comments.OrderBy(c => c.CreatedAt))
+                    {
+                        <li>
+                            <small>@c.Author?.FullName, @c.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</small>
+                            @c.Text
+                        </li>
+                    }
+                </ul>
+            }
+
+            <form asp-action="AddComment" asp-route-id="@Model.Id" method="post">
+                <div class="field">
+                    <label for="text">Add troubleshooting step or comment</label>
+                    <textarea id="text" name="text" placeholder="What did you try, and what happened?"></textarea>
+                </div>
+                <button type="submit">Add step</button>
+            </form>
+
+            <hr />
+
+            <form asp-action="SaveResolution" asp-route-id="@Model.Id" method="post">
+                <div class="field">
+                    <label for="resolution">Final resolution (when solved)</label>
+                    <textarea id="resolution" name="resolution" placeholder="What fixed the problem?">@Model.Resolution</textarea>
+                </div>
+                <button type="submit">Save resolution</button>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <div class="panel">
+            <h3>Details</h3>
+            <dl>
+                <dt>Requested by</dt>
+                <dd>@Model.Requester?.FullName</dd>
+                <dt>Category</dt>
+                <dd>@Model.Category.GetDisplayName()</dd>
+                <dt>Created</dt>
+                <dd>@Model.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</dd>
+                @if (Model.ResolvedAt.HasValue)
+                {
+                    <dt>Resolved</dt>
+                    <dd>@Model.ResolvedAt.Value.ToLocalTime().ToString("MMM d, h:mm tt")</dd>
+                }
+            </dl>
+        </div>
+
+        <form asp-action="Update" asp-route-id="@Model.Id" method="post" class="panel">
+            <h3>Manage ticket</h3>
+            <div class="field">
+                <label for="technicianId">Assigned technician</label>
+                <select id="technicianId" name="technicianId">
+                    <option value="">Unassigned</option>
+                    @foreach (var t in technicians)
+                    {
+                        <option value="@t.Id" selected="@(Model.TechnicianId == t.Id)">@t.FullName</option>
+                    }
+                </select>
+            </div>
+            <div class="field">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    @foreach (var s in Enum.GetValues<TicketStatus>())
+                    {
+                        <option value="@s" selected="@(Model.Status == s)">@s.GetDisplayName()</option>
+                    }
+                </select>
+            </div>
+            <button type="submit">Update ticket</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,26 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    string On(bool active) => active ? "on" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - IT Help Desk</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav aria-label="Main">
+        <h1>IT Help Desk</h1>
+        <a class="@On(controller == "Home")" asp-controller="Home" asp-action="Index">Dashboard</a>
+        <a class="@On(controller == "Tickets" && action != "Create")" asp-controller="Tickets" asp-action="Index">All tickets</a>
+        <a class="@On(controller == "Tickets" && action == "Create")" asp-controller="Tickets" asp-action="Create">New ticket</a>
+        <a class="@On(controller == "Users")" asp-controller="Users" asp-action="Index">Users</a>
+    </nav>
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html>

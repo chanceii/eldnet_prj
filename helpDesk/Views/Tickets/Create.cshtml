@@ -1,0 +1,35 @@
+﻿@model Ticket
+@{
+    ViewData["Title"] = "New ticket";
+}
+<h2>New ticket</h2>
+<p class="sub">Describe the problem so a technician can start right away.</p>
+
+<form asp-action="Create" method="post" class="panel">
+    <div class="grid">
+        <div class="field full">
+            <label asp-for="Subject">Subject</label>
+            <input asp-for="Subject" placeholder="Short summary of the issue" />
+            <span asp-validation-for="Subject" class="err"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Category">Category</label>
+            <select asp-for="Category" asp-items="Html.GetEnumSelectList<TicketCategory>()"></select>
+        </div>
+        <div class="field">
+            <label asp-for="Priority">Priority</label>
+            <select asp-for="Priority" asp-items="Html.GetEnumSelectList<TicketPriority>()"></select>
+        </div>
+        <div class="field">
+            <label asp-for="RequesterId">Requested by</label>
+            <select asp-for="RequesterId" asp-items="(SelectList)ViewBag.Requesters"></select>
+        </div>
+        <div class="field full">
+            <label asp-for="Description">What is happening?</label>
+            <textarea asp-for="Description" placeholder="What you were doing, what you expected, and any error message you saw"></textarea>
+            <span asp-validation-for="Description" class="err"></span>
+        </div>
+    </div>
+    <button type="submit">Submit ticket</button>
+    <a class="btn ghost" asp-action="Index">Cancel</a>
+</form>

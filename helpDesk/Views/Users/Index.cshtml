@@ -1,0 +1,31 @@
+﻿@model List<AppUser>
+@{
+    ViewData["Title"] = "Users";
+    bool Active(Ticket t) => t.Status == TicketStatus.Open || t.Status == TicketStatus.InProgress;
+}
+<h2>Users</h2>
+<p class="sub">Employees who can request help, and the technicians who resolve tickets.</p>
+
+<form method="get" class="bar">
+    <input class="search" type="search" name="search" value="@ViewBag.Search" placeholder="Search users" aria-label="Search users" />
+    <button type="submit">Search</button>
+    <a class="btn ghost" asp-action="Create">Add user</a>
+</form>
+
+<div class="tbl">
+    <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Active tickets</th></tr></thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.FullName</td>
+                    <td>@u.Email</td>
+                    <td>@u.Department</td>
+                    <td>@u.Role</td>
+                    <td>@(u.Role == UserRole.Technician ? u.AssignedTickets.Count(Active) : u.RequestedTickets.Count(Active))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

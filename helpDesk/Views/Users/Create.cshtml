@@ -1,0 +1,32 @@
+﻿@model AppUser
+@{
+    ViewData["Title"] = "Add user";
+}
+<h2>Add user</h2>
+<p class="sub">Add an employee who needs help, or a technician who resolves tickets.</p>
+
+<form asp-action="Create" method="post" class="panel">
+    <div class="grid">
+        <div class="field">
+            <label asp-for="FullName">Full name</label>
+            <input asp-for="FullName" />
+            <span asp-validation-for="FullName" class="err"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="err"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Department">Department</label>
+            <input asp-for="Department" />
+            <span asp-validation-for="Department" class="err"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Role">Role</label>
+            <select asp-for="Role" asp-items="Html.GetEnumSelectList<UserRole>()"></select>
+        </div>
+    </div>
+    <button type="submit">Save user</button>
+    <a class="btn ghost" asp-action="Index">Cancel</a>
+</form>
