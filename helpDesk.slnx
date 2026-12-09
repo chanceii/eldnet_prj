@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="helpDesk.Tests/helpDesk.Tests.csproj" Id="c35fcc79-efa7-492a-bf07-3586befb4d17" />
   <Project Path="helpDesk/helpDesk.csproj" />
 </Solution>
