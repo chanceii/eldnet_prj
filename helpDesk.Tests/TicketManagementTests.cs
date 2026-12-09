@@ -13,7 +13,11 @@ public class TicketManagementTests : BaseTest
         await Page.CreateUserAsync(name, name + "@company.test", "IT");
         return name;
     }
-
+    private async Task AssertFormRedisplayedAsync(string subject)
+    {
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "New ticket" })).ToBeVisibleAsync();
+        await Expect(Page.GetByLabel("Subject")).ToHaveValueAsync(subject);
+    }
     private async Task AssertNoTicketAsync(string subject)
     {
         await Page.GotoAsync("/Tickets");
@@ -45,6 +49,7 @@ public class TicketManagementTests : BaseTest
             priority: "High", rawCategory: "");
 
         await Expect(Page).Not.ToHaveURLAsync(new Regex(@"/Tickets/Details/\d+"));
+        await AssertFormRedisplayedAsync(subject);
         await AssertNoTicketAsync(subject);
     }
 
@@ -57,7 +62,7 @@ public class TicketManagementTests : BaseTest
 
         await Page.CreateTicketAsync(subject, requester, "Email not syncing.",
             category: "Software", rawPriority: badPriority);
-
+        await AssertFormRedisplayedAsync(subject);
         await AssertNoTicketAsync(subject);
     }
 
