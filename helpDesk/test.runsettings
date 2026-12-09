@@ -1,0 +1,13 @@
+﻿<RunSettings>
+	<NUnit>
+		<NumberOfTestWorkers>1</NumberOfTestWorkers>
+	</NUnit>
+	<Playwright>
+		<BrowserName>chromium</BrowserName>
+		<LaunchOptions>
+			<Headless>false</Headless>
+			<Channel>msedge</Channel>
+			<SlowMo>1000</SlowMo>
+		</LaunchOptions>
+	</Playwright>
+</RunSettings>
