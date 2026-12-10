@@ -1,0 +1,36 @@
+﻿@model AppUser
+@{
+    ViewData["Title"] = "Edit user";
+}
+<h2>Edit user</h2>
+<p class="sub">Update contact details, department, role, or active status.</p>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="panel">
+    <div class="grid">
+        <div class="field">
+            <label asp-for="FullName">Full name</label>
+            <input asp-for="FullName" />
+            <span asp-validation-for="FullName" class="err"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="err"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Department">Department</label>
+            <input asp-for="Department" />
+            <span asp-validation-for="Department" class="err"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Role">Role</label>
+            <select asp-for="Role" asp-items="Html.GetEnumSelectList<UserRole>()"></select>
+        </div>
+        <div class="field">
+            <label asp-for="IsActive">Active</label>
+            <input asp-for="IsActive" type="checkbox" />
+        </div>
+    </div>
+    <button type="submit">Save changes</button>
+    <a class="btn ghost" asp-action="Index">Cancel</a>
+</form>

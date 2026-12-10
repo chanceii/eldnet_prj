@@ -12,6 +12,7 @@ public class HelpDeskStore
     public List<Ticket> Tickets { get; } = new();
     public List<TicketComment> Comments { get; } = new();
 
+    public List<StatusChange> StatusChanges { get; } = new();
     public void HydrateNavigation()
     {
         foreach (var u in Users)
@@ -23,6 +24,7 @@ public class HelpDeskStore
         foreach (var t in Tickets)
         {
             t.Requester = Users.FirstOrDefault(u => u.Id == t.RequesterId);
+            t.History = StatusChanges.Where(s => s.TicketId == t.Id).OrderBy(s => s.ChangedAt).ToList();
             t.Technician = t.TechnicianId.HasValue
                 ? Users.FirstOrDefault(u => u.Id == t.TechnicianId.Value)
                 : null;
@@ -66,33 +68,67 @@ public class HelpDeskStore
         HydrateNavigation();
     }
 
-    public void SaveResolution(int ticketId, string? resolution)
+    private void ChangeStatus(Ticket ticket, TicketStatus to)
+    {
+        if (ticket.Status == to) return;
+            StatusChanges.Add(new StatusChange
+        {
+            TicketId = ticket.Id,
+            From = ticket.Status,
+            To = to,
+            ChangedAt = DateTime.UtcNow
+        });
+        ticket.Status = to;
+    }
+    public string? SaveResolution(int ticketId, string? resolution)
     {
         var ticket = Tickets.FirstOrDefault(t => t.Id == ticketId);
-        if (ticket is null) return;
+        if (ticket is null) return "Ticket not found.";
 
-        ticket.Resolution = string.IsNullOrWhiteSpace(resolution) ? null : resolution.Trim();
-        if (!string.IsNullOrWhiteSpace(ticket.Resolution) && ticket.Status != TicketStatus.Closed)
+        if (string.IsNullOrWhiteSpace(resolution))
+            return ticket.Status == TicketStatus.Closed
+                ? "The resolution record of a closed ticket cannot be deleted."
+                : "Resolution details are required.";
+
+        ticket.Resolution = resolution.Trim();
+        if (ticket.Status != TicketStatus.Closed)
         {
-            ticket.Status = TicketStatus.Done;
+            ChangeStatus(ticket, TicketStatus.Done);
             ticket.ResolvedAt ??= DateTime.UtcNow;
         }
         HydrateNavigation();
+        return null;
     }
 
-    public void UpdateTicket(int ticketId, int? technicianId, TicketStatus status)
+    public string? UpdateTicket(int ticketId, int? technicianId, TicketStatus status)
     {
         var ticket = Tickets.FirstOrDefault(t => t.Id == ticketId);
-        if (ticket is null) return;
+        if (ticket is null) return "Ticket not found.";
+
+        if (technicianId.HasValue && technicianId != ticket.TechnicianId)
+        {
+            var tech = Users.FirstOrDefault(u => u.Id == technicianId.Value && u.Role == UserRole.Technician);
+            if (tech is null) return "The selected technician does not exist.";
+            if (!tech.IsActive) return "Tickets cannot be assigned to an inactive technician.";
+        }
+
+        if (status != ticket.Status)
+        {
+            if (ticket.Status == TicketStatus.Open && status == TicketStatus.Closed)
+                return "A ticket cannot move directly from Open to Closed.";
+            if (status == TicketStatus.Done && string.IsNullOrWhiteSpace(ticket.Resolution))
+                return "Resolution details are required before a ticket can be marked Resolved.";
+        }
 
         ticket.TechnicianId = technicianId;
-        ticket.Status = status;
+        ChangeStatus(ticket, status);
         if (status is TicketStatus.Done or TicketStatus.Closed)
             ticket.ResolvedAt ??= DateTime.UtcNow;
         else
             ticket.ResolvedAt = null;
 
         HydrateNavigation();
+        return null;
     }
 
     public AppUser AddUser(AppUser user)
@@ -102,4 +138,28 @@ public class HelpDeskStore
         HydrateNavigation();
         return user;
     }
+
+    public bool EmailExists(string email, int exceptUserId = 0) =>
+    Users.Any(u => u.Id != exceptUserId &&
+                   string.Equals(u.Email, email.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    public bool UpdateUser(AppUser updated)
+    {
+        var user = Users.FirstOrDefault(u => u.Id == updated.Id);
+        if (user is null) return false;
+
+        user.FullName = updated.FullName.Trim();
+        user.Email = updated.Email.Trim();
+        user.Department = updated.Department.Trim();
+        user.Role = updated.Role;
+        user.IsActive = updated.IsActive;
+        HydrateNavigation();
+        return true;
+    }
+
+    public List<AppUser> UsersWithOpenTickets() =>
+        Users.Where(u => u.RequestedTickets.Any(t =>
+                t.Status is TicketStatus.Open or TicketStatus.InProgress))
+             .OrderBy(u => u.FullName)
+             .ToList();
 }

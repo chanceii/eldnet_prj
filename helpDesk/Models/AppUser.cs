@@ -19,4 +19,5 @@ public class AppUser
 
     public List<Ticket> RequestedTickets { get; set; } = new();
     public List<Ticket> AssignedTickets { get; set; } = new();
+    public bool IsActive { get; set; } = true;
 }

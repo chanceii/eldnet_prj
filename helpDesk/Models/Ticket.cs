@@ -29,4 +29,6 @@ public class Ticket
     public AppUser? Technician { get; set; }
 
     public List<TicketComment> Comments { get; set; } = new();
+
+    public List<StatusChange> History { get; set; } = new();
 }

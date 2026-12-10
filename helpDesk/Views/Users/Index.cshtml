@@ -10,11 +10,22 @@
     <input class="search" type="search" name="search" value="@ViewBag.Search" placeholder="Search users" aria-label="Search users" />
     <button type="submit">Search</button>
     <a class="btn ghost" asp-action="Create">Add user</a>
+    <a class="btn ghost" asp-action="NeedsAssistance">Users needing assistance</a>
 </form>
 
 <div class="tbl">
     <table>
-        <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Active tickets</th></tr></thead>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Role</th>
+                <th>Active tickets</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
         <tbody>
             @foreach (var u in Model)
             {
@@ -24,6 +35,8 @@
                     <td>@u.Department</td>
                     <td>@u.Role</td>
                     <td>@(u.Role == UserRole.Technician ? u.AssignedTickets.Count(Active) : u.RequestedTickets.Count(Active))</td>
+                    <td>@(u.IsActive ? "Active" : "Inactive")</td>
+                    <td><a asp-action="Edit" asp-route-id="@u.Id">Edit</a></td>
                 </tr>
             }
         </tbody>

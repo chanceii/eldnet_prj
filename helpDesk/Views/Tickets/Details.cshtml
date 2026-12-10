@@ -8,7 +8,10 @@
     <span class="tag s-@Model.Status.ToString().ToLower()">@Model.Status.GetDisplayName()</span>
     <span class="tag p-@Model.Priority.ToString().ToLower()">@Model.Priority.GetDisplayName()</span>
 </p>
-
+@if (TempData["Error"] is string error)
+{
+    <p class="err" id="form-error" role="alert">@error</p>
+}
 <div class="cols">
     <div>
         <div class="panel">
@@ -74,6 +77,26 @@
             </dl>
         </div>
 
+    <div class="panel">
+        <h3>Status history</h3>
+        @if (!Model.History.Any())
+        {
+            <p class="sub">No status changes yet.</p>
+        }
+        else
+        {
+            <ul class="history">
+                @foreach (var h in Model.History)
+                {
+                    <li>
+                        <small>@h.ChangedAt.ToLocalTime().ToString("MMM d, h:mm tt")</small>
+                        @h.From.GetDisplayName() → @h.To.GetDisplayName()
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+
         <form asp-action="Update" asp-route-id="@Model.Id" method="post" class="panel">
             <h3>Manage ticket</h3>
             <div class="field">
@@ -82,7 +105,7 @@
                     <option value="">Unassigned</option>
                     @foreach (var t in technicians)
                     {
-                        <option value="@t.Id" selected="@(Model.TechnicianId == t.Id)">@t.FullName</option>
+                        <option value="@t.Id" selected="@(Model.TechnicianId == t.Id)">@(t.FullName + (t.IsActive ? "" : " (inactive)"))</option>
                     }
                 </select>
             </div>

@@ -26,6 +26,10 @@
             <label asp-for="Role">Role</label>
             <select asp-for="Role" asp-items="Html.GetEnumSelectList<UserRole>()"></select>
         </div>
+        <div class="field">
+            <label asp-for="IsActive">Active</label>
+            <input asp-for="IsActive" type="checkbox" />
+        </div>
     </div>
     <button type="submit">Save user</button>
     <a class="btn ghost" asp-action="Index">Cancel</a>

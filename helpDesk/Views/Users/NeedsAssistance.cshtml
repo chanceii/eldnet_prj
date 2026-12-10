@@ -1,0 +1,31 @@
+﻿@model List<AppUser>
+@{
+    ViewData["Title"] = "Users needing assistance";
+}
+<h2>Users needing assistance</h2>
+<p class="sub">Users who have open or in-progress tickets.</p>
+
+@if (!Model.Any())
+{
+    <p class="sub">No users have open tickets.</p>
+}
+else
+{
+    <div class="tbl">
+        <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Open tickets</th></tr></thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td>@u.FullName</td>
+                        <td>@u.Email</td>
+                        <td>@u.Department</td>
+                        <td>@u.RequestedTickets.Count(t => t.Status == TicketStatus.Open || t.Status == TicketStatus.InProgress)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+<a class="btn ghost" asp-action="Index">Back to users</a>

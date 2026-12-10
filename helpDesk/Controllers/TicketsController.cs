@@ -87,7 +87,8 @@ public class TicketsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult SaveResolution(int id, string? resolution)
     {
-        _store.SaveResolution(id, resolution);
+        var error = _store.SaveResolution(id, resolution);
+        if (error != null) TempData["Error"] = error;
         return RedirectToAction(nameof(Details), new { id });
     }
 
@@ -95,7 +96,8 @@ public class TicketsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Update(int id, int? technicianId, TicketStatus status)
     {
-        _store.UpdateTicket(id, technicianId, status);
+        var error = _store.UpdateTicket(id, technicianId, status);
+        if (error != null) TempData["Error"] = error;
         return RedirectToAction(nameof(Details), new { id });
     }
 

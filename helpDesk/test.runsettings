@@ -7,7 +7,6 @@
 		<LaunchOptions>
 			<Headless>false</Headless>
 			<Channel>msedge</Channel>
-			<SlowMo>1000</SlowMo>
 		</LaunchOptions>
 	</Playwright>
 </RunSettings>
