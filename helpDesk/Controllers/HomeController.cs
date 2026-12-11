@@ -12,7 +12,6 @@ public class HomeController : Controller
     public HomeController(HelpDeskStore store)
     {
         _store = store;
-        _store.HydrateNavigation();
     }
 
     public IActionResult Index()

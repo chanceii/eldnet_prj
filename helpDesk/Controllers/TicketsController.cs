@@ -13,7 +13,6 @@ public class TicketsController : Controller
     public TicketsController(HelpDeskStore store)
     {
         _store = store;
-        _store.HydrateNavigation();
     }
 
     public IActionResult Index(string? search, TicketStatus? status, TicketPriority? priority)

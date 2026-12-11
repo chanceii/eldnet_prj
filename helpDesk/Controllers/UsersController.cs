@@ -11,7 +11,6 @@ public class UsersController : Controller
     public UsersController(HelpDeskStore store)
     {
         _store = store;
-        _store.HydrateNavigation();
     }
 
     public IActionResult Index(string? search)

@@ -1,77 +1,68 @@
 ﻿using helpDesk.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace helpDesk.Data;
 
 public class HelpDeskStore
 {
-    private int _nextUserId = 1;
-    private int _nextTicketId = 1;
-    private int _nextCommentId = 1;
+    private readonly HelpDeskDbContext _db;
 
-    public List<AppUser> Users { get; } = new();
-    public List<Ticket> Tickets { get; } = new();
-    public List<TicketComment> Comments { get; } = new();
+    public HelpDeskStore(HelpDeskDbContext db) => _db = db;
 
-    public List<StatusChange> StatusChanges { get; } = new();
-    public void HydrateNavigation()
-    {
-        foreach (var u in Users)
-        {
-            u.RequestedTickets = Tickets.Where(t => t.RequesterId == u.Id).ToList();
-            u.AssignedTickets = Tickets.Where(t => t.TechnicianId == u.Id).ToList();
-        }
+    public IQueryable<AppUser> Users => _db.Users
+        .AsNoTracking()
+        .Include(u => u.RequestedTickets)
+        .Include(u => u.AssignedTickets)
+        .AsSplitQuery()
+        .OrderBy(u => u.Id);
 
-        foreach (var t in Tickets)
-        {
-            t.Requester = Users.FirstOrDefault(u => u.Id == t.RequesterId);
-            t.History = StatusChanges.Where(s => s.TicketId == t.Id).OrderBy(s => s.ChangedAt).ToList();
-            t.Technician = t.TechnicianId.HasValue
-                ? Users.FirstOrDefault(u => u.Id == t.TechnicianId.Value)
-                : null;
-            t.Comments = Comments
-                .Where(c => c.TicketId == t.Id)
-                .Select(c =>
-                {
-                    c.Author = c.AuthorId.HasValue
-                        ? Users.FirstOrDefault(u => u.Id == c.AuthorId.Value)
-                        : null;
-                    return c;
-                })
-                .ToList();
-        }
-    }
+    public IQueryable<Ticket> Tickets => _db.Tickets
+        .AsNoTracking()
+        .Include(t => t.Requester)
+        .Include(t => t.Technician)
+        .Include(t => t.Comments).ThenInclude(c => c.Author)
+        .Include(t => t.History)
+        .AsSplitQuery();
+
+    // Kept so the controllers don't change; EF loads related data itself now.
 
     public Ticket AddTicket(Ticket ticket)
     {
-        ticket.Id = _nextTicketId++;
+        ticket.Id = 0;
         ticket.CreatedAt = DateTime.UtcNow;
         if (string.IsNullOrWhiteSpace(ticket.Subject))
             ticket.Subject = "Untitled ticket";
 
-        Tickets.Add(ticket);
-        HydrateNavigation();
+        _db.Tickets.Add(ticket);
+        _db.SaveChanges();
         return ticket;
     }
 
     public void AddComment(int ticketId, string text, int? authorId = null)
     {
         if (string.IsNullOrWhiteSpace(text)) return;
+        if (!_db.Tickets.Any(t => t.Id == ticketId)) return;
 
-        Comments.Add(new TicketComment
+        authorId ??= _db.Users
+            .Where(u => u.Role == UserRole.Technician)
+            .OrderBy(u => u.Id)
+            .Select(u => (int?)u.Id)
+            .FirstOrDefault();
+
+        _db.Comments.Add(new TicketComment
         {
-            Id = _nextCommentId++,
             TicketId = ticketId,
-            AuthorId = authorId ?? Users.FirstOrDefault(u => u.Role == UserRole.Technician)?.Id,
+            AuthorId = authorId,
             Text = text.Trim(),
             CreatedAt = DateTime.UtcNow
         });
-        HydrateNavigation();
+        _db.SaveChanges();
     }
 
     private void ChangeStatus(Ticket ticket, TicketStatus to)
     {
         if (ticket.Status == to) return;
-            StatusChanges.Add(new StatusChange
+        _db.StatusChanges.Add(new StatusChange
         {
             TicketId = ticket.Id,
             From = ticket.Status,
@@ -80,9 +71,10 @@ public class HelpDeskStore
         });
         ticket.Status = to;
     }
+
     public string? SaveResolution(int ticketId, string? resolution)
     {
-        var ticket = Tickets.FirstOrDefault(t => t.Id == ticketId);
+        var ticket = _db.Tickets.FirstOrDefault(t => t.Id == ticketId);
         if (ticket is null) return "Ticket not found.";
 
         if (string.IsNullOrWhiteSpace(resolution))
@@ -96,18 +88,18 @@ public class HelpDeskStore
             ChangeStatus(ticket, TicketStatus.Done);
             ticket.ResolvedAt ??= DateTime.UtcNow;
         }
-        HydrateNavigation();
+        _db.SaveChanges();
         return null;
     }
 
     public string? UpdateTicket(int ticketId, int? technicianId, TicketStatus status)
     {
-        var ticket = Tickets.FirstOrDefault(t => t.Id == ticketId);
+        var ticket = _db.Tickets.FirstOrDefault(t => t.Id == ticketId);
         if (ticket is null) return "Ticket not found.";
 
         if (technicianId.HasValue && technicianId != ticket.TechnicianId)
         {
-            var tech = Users.FirstOrDefault(u => u.Id == technicianId.Value && u.Role == UserRole.Technician);
+            var tech = _db.Users.FirstOrDefault(u => u.Id == technicianId.Value && u.Role == UserRole.Technician);
             if (tech is null) return "The selected technician does not exist.";
             if (!tech.IsActive) return "Tickets cannot be assigned to an inactive technician.";
         }
@@ -127,25 +119,27 @@ public class HelpDeskStore
         else
             ticket.ResolvedAt = null;
 
-        HydrateNavigation();
+        _db.SaveChanges();
         return null;
     }
 
     public AppUser AddUser(AppUser user)
     {
-        user.Id = _nextUserId++;
-        Users.Add(user);
-        HydrateNavigation();
+        user.Id = 0;
+        _db.Users.Add(user);
+        _db.SaveChanges();
         return user;
     }
 
-    public bool EmailExists(string email, int exceptUserId = 0) =>
-    Users.Any(u => u.Id != exceptUserId &&
-                   string.Equals(u.Email, email.Trim(), StringComparison.OrdinalIgnoreCase));
+    public bool EmailExists(string email, int exceptUserId = 0)
+    {
+        var e = email.Trim().ToLower();
+        return _db.Users.Any(u => u.Id != exceptUserId && u.Email.ToLower() == e);
+    }
 
     public bool UpdateUser(AppUser updated)
     {
-        var user = Users.FirstOrDefault(u => u.Id == updated.Id);
+        var user = _db.Users.FirstOrDefault(u => u.Id == updated.Id);
         if (user is null) return false;
 
         user.FullName = updated.FullName.Trim();
@@ -153,13 +147,13 @@ public class HelpDeskStore
         user.Department = updated.Department.Trim();
         user.Role = updated.Role;
         user.IsActive = updated.IsActive;
-        HydrateNavigation();
+        _db.SaveChanges();
         return true;
     }
 
     public List<AppUser> UsersWithOpenTickets() =>
         Users.Where(u => u.RequestedTickets.Any(t =>
-                t.Status is TicketStatus.Open or TicketStatus.InProgress))
+                t.Status == TicketStatus.Open || t.Status == TicketStatus.InProgress))
              .OrderBy(u => u.FullName)
              .ToList();
 }
