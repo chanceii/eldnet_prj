@@ -7,6 +7,7 @@ namespace helpDesk.ViewModels
         public string? Search { get; set; }
         public TicketStatus? Status { get; set; }
         public TicketPriority? Priority { get; set; }
-        public List<Ticket> Tickets { get; set; } = new();
+        public PagedResult<Ticket> Paging { get; set; } = null!;
+        public List<Ticket> Tickets => Paging.Items;
     }
 }

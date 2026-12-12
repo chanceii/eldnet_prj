@@ -1,0 +1,65 @@
+﻿@model PagedResult
+@{
+    string PageUrl(int target)
+    {
+        var query = Context.Request.Query
+            .Where(q => !string.Equals(q.Key, "page", StringComparison.OrdinalIgnoreCase))
+            .ToDictionary(q => q.Key, q => (string?)q.Value.ToString());
+        query["page"] = target.ToString();
+        return Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(Context.Request.Path.ToString(), query);
+    }
+
+    // 0 means an ellipsis
+    var pages = new List<int>();
+    for (var n = 1; n <= Model.TotalPages; n++)
+    {
+        if (n == 1 || n == Model.TotalPages || Math.Abs(n - Model.Page) <= 1)
+            pages.Add(n);
+        else if (pages[^1] != 0)
+            pages.Add(0);
+    }
+}
+@if (Model.TotalCount > 0)
+{
+    <div class="pager" data-testid="pager">
+        <p class="pager-summary" data-testid="pager-summary">Showing @(Model.FirstItem)–@(Model.LastItem) of @Model.TotalCount</p>
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="pager-nav" aria-label="Pagination">
+                @if (Model.HasPrevious)
+                {
+                    <a class="pager-btn" href="@PageUrl(Model.Page - 1)" rel="prev" data-testid="pager-prev">Previous</a>
+                }
+                else
+                {
+                    <span class="pager-btn disabled" aria-disabled="true" data-testid="pager-prev">Previous</span>
+                }
+
+                @foreach (var n in pages)
+                {
+                    if (n == 0)
+                    {
+                        <span class="pager-gap">…</span>
+                    }
+                    else if (n == Model.Page)
+                    {
+                        <span class="pager-btn current" aria-current="page" data-testid="pager-page">@n</span>
+                    }
+                    else
+                    {
+                        <a class="pager-btn" href="@PageUrl(n)" data-testid="pager-page">@n</a>
+                    }
+                }
+
+                @if (Model.HasNext)
+                {
+                    <a class="pager-btn" href="@PageUrl(Model.Page + 1)" rel="next" data-testid="pager-next">Next</a>
+                }
+                else
+                {
+                    <span class="pager-btn disabled" aria-disabled="true" data-testid="pager-next">Next</span>
+                }
+            </nav>
+        }
+    </div>
+}

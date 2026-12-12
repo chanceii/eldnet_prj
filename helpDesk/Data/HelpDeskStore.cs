@@ -1,4 +1,5 @@
 ﻿using helpDesk.Models;
+using helpDesk.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace helpDesk.Data;
@@ -151,9 +152,64 @@ public class HelpDeskStore
         return true;
     }
 
-    public List<AppUser> UsersWithOpenTickets() =>
-        Users.Where(u => u.RequestedTickets.Any(t =>
-                t.Status == TicketStatus.Open || t.Status == TicketStatus.InProgress))
-             .OrderBy(u => u.FullName)
-             .ToList();
+    public PagedResult<Ticket> SearchTickets(string? search, TicketStatus? status,
+     TicketPriority? priority, int page, int pageSize)
+    {
+        IQueryable<Ticket> query = _db.Tickets.AsNoTracking()
+            .Include(t => t.Requester)
+            .Include(t => t.Technician);
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            query = query.Where(t =>
+                t.Subject.Contains(term) ||
+                t.Description.Contains(term) ||
+                (t.Requester != null && t.Requester.FullName.Contains(term)));
+        }
+        if (status.HasValue) query = query.Where(t => t.Status == status.Value);
+        if (priority.HasValue) query = query.Where(t => t.Priority == priority.Value);
+
+        query = query.OrderByDescending(t => t.CreatedAt).ThenByDescending(t => t.Id);
+        return PagedResult<Ticket>.From(query, page, pageSize);
+    }
+
+    public PagedResult<AppUser> SearchUsers(string? search, int page, int pageSize)
+    {
+        IQueryable<AppUser> query = _db.Users.AsNoTracking()
+            .Include(u => u.RequestedTickets)
+            .Include(u => u.AssignedTickets)
+            .AsSplitQuery();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            query = query.Where(u => u.FullName.Contains(term) ||
+                                     u.Email.Contains(term) ||
+                                     u.Department.Contains(term));
+        }
+
+        query = query.OrderBy(u => u.FullName).ThenBy(u => u.Id);
+        return PagedResult<AppUser>.From(query, page, pageSize);
+    }
+
+    public PagedResult<AppUser> UsersWithOpenTickets(string? search, int page, int pageSize)
+    {
+        IQueryable<AppUser> query = _db.Users.AsNoTracking()
+            .Include(u => u.RequestedTickets)
+            .AsSplitQuery()
+            .Where(u => u.RequestedTickets.Any(t =>
+                t.Status == TicketStatus.Open || t.Status == TicketStatus.InProgress));
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            query = query.Where(u => u.FullName.Contains(term) ||
+                                     u.Email.Contains(term) ||
+                                     u.Department.Contains(term));
+        }
+
+        query = query.OrderBy(u => u.FullName).ThenBy(u => u.Id);
+        return PagedResult<AppUser>.From(query, page, pageSize);
+    }
 }

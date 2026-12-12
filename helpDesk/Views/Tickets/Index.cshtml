@@ -1,6 +1,7 @@
 ﻿@model TicketListViewModel
 @{
     ViewData["Title"] = "All tickets";
+    ViewData["Noun"] = "tickets";
 }
 <h2>All tickets</h2>
 <p class="sub">Search, filter, and open a ticket to work on it.</p>
@@ -31,25 +32,28 @@
 }
 else
 {
-    <div class="tbl">
-        <table>
-            <thead>
-                <tr><th>ID</th><th>Subject</th><th>Category</th><th>Requested by</th><th>Priority</th><th>Status</th><th>Assigned to</th></tr>
-            </thead>
-            <tbody>
-                @foreach (var t in Model.Tickets)
-                {
-                    <tr>
-                        <td>#@t.Id</td>
-                        <td><a asp-action="Details" asp-route-id="@t.Id">@t.Subject</a></td>
-                        <td>@t.Category.GetDisplayName()</td>
-                        <td>@t.Requester?.FullName</td>
-                        <td><span class="tag p-@t.Priority.ToString().ToLower()">@t.Priority.GetDisplayName()</span></td>
-                        <td><span class="tag s-@t.Status.ToString().ToLower()">@t.Status.GetDisplayName()</span></td>
-                        <td>@(t.Technician?.FullName ?? "Unassigned")</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <div class="list-card">
+        <div class="tbl">
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Subject</th><th>Category</th><th>Requested by</th><th>Priority</th><th>Status</th><th>Assigned to</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.Tickets)
+                    {
+                        <tr>
+                            <td>#@t.Id</td>
+                            <td><a asp-action="Details" asp-route-id="@t.Id">@t.Subject</a></td>
+                            <td>@t.Category.GetDisplayName()</td>
+                            <td>@t.Requester?.FullName</td>
+                            <td><span class="tag p-@t.Priority.ToString().ToLower()">@t.Priority.GetDisplayName()</span></td>
+                            <td><span class="tag s-@t.Status.ToString().ToLower()">@t.Status.GetDisplayName()</span></td>
+                            <td>@(t.Technician?.FullName ?? "Unassigned")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <partial name="_Pager" model="Model.Paging" />
     </div>
 }

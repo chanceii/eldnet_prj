@@ -374,3 +374,62 @@ hr {
     border-top: 1px solid var(--line);
     margin: 18px 0
 }
+
+.list-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.pager {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.pager-summary {
+    margin: 0;
+    font-size: 13px;
+    opacity: .7;
+}
+
+.pager-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pager-btn {
+    min-width: 36px;
+    padding: 6px 12px;
+    border: 1px solid rgba(128,128,128,.35);
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    font-size: 14px;
+}
+
+a.pager-btn:hover {
+    background: rgba(128,128,128,.12);
+}
+
+.pager-btn.current {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+    font-weight: 600;
+}
+
+.pager-btn.disabled {
+    opacity: .4;
+    pointer-events: none;
+}
+
+.pager-gap {
+    padding: 0 4px;
+    opacity: .6;
+}

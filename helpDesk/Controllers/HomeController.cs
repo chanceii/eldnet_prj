@@ -25,6 +25,7 @@ public class HomeController : Controller
             NeedsAttention = _store.Tickets
                 .Where(t => t.Priority == TicketPriority.High && t.Status != TicketStatus.Closed)
                 .OrderByDescending(t => t.CreatedAt)
+                .Take(8)
                 .ToList()
         };
 

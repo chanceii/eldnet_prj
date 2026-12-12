@@ -1,5 +1,6 @@
 ﻿using helpDesk.Data;
 using helpDesk.Models;
+using helpDesk.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace helpDesk.Controllers;
@@ -13,24 +14,17 @@ public class UsersController : Controller
         _store = store;
     }
 
-    public IActionResult Index(string? search)
+    public IActionResult Index(string? search, int page = 1)
     {
         ViewBag.Search = search;
-        var users = _store.Users.AsEnumerable();
-
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            var term = search.Trim();
-            users = users.Where(u =>
-                u.FullName.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                u.Email.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                u.Department.Contains(term, StringComparison.OrdinalIgnoreCase));
-        }
-
-        return View(users.OrderBy(u => u.FullName).ToList());
+        return View(_store.SearchUsers(search, page, PagedResult.DefaultPageSize));
     }
 
-    public IActionResult NeedsAssistance() => View(_store.UsersWithOpenTickets());
+    public IActionResult NeedsAssistance(string? search, int page = 1)
+    {
+        ViewBag.Search = search;
+        return View(_store.UsersWithOpenTickets(search, page, PagedResult.DefaultPageSize));
+    }
 
     public IActionResult Create() => View(new AppUser());
 

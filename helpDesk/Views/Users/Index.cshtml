@@ -1,4 +1,4 @@
-﻿@model List<AppUser>
+﻿@model PagedResult<AppUser>
 @{
     ViewData["Title"] = "Users";
     bool Active(Ticket t) => t.Status == TicketStatus.Open || t.Status == TicketStatus.InProgress;
@@ -13,32 +13,32 @@
     <a class="btn ghost" asp-action="NeedsAssistance">Users needing assistance</a>
 </form>
 
-<div class="tbl">
-    <table>
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Department</th>
-                <th>Role</th>
-                <th>Active tickets</th>
-                <th>Status</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var u in Model)
-            {
-                <tr>
-                    <td>@u.FullName</td>
-                    <td>@u.Email</td>
-                    <td>@u.Department</td>
-                    <td>@u.Role</td>
-                    <td>@(u.Role == UserRole.Technician ? u.AssignedTickets.Count(Active) : u.RequestedTickets.Count(Active))</td>
-                    <td>@(u.IsActive ? "Active" : "Inactive")</td>
-                    <td><a asp-action="Edit" asp-route-id="@u.Id">Edit</a></td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
+@if (!Model.Items.Any())
+{
+    <p class="sub">No users found.</p>
+}
+else
+{
+    <div class="list-card">
+        <div class="tbl">
+            <table>
+                <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Active tickets</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var u in Model.Items)
+                    {
+                        <tr>
+                            <td>@u.FullName</td>
+                            <td>@u.Email</td>
+                            <td>@u.Department</td>
+                            <td>@u.Role</td>
+                            <td>@(u.Role == UserRole.Technician ? u.AssignedTickets.Count(Active) : u.RequestedTickets.Count(Active))</td>
+                            <td>@(u.IsActive ? "Active" : "Inactive")</td>
+                            <td><a asp-action="Edit" asp-route-id="@u.Id">Edit</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <partial name="_Pager" model="Model" />
+    </div>
+}

@@ -1,31 +1,39 @@
-﻿@model List<AppUser>
+﻿@model PagedResult<AppUser>
 @{
     ViewData["Title"] = "Users needing assistance";
 }
 <h2>Users needing assistance</h2>
 <p class="sub">Users who have open or in-progress tickets.</p>
 
-@if (!Model.Any())
+<form method="get" class="bar">
+    <input class="search" type="search" name="search" value="@ViewBag.Search" placeholder="Search users" aria-label="Search users" />
+    <button type="submit">Search</button>
+    <a class="btn ghost" asp-action="Index">Back to users</a>
+</form>
+
+@if (!Model.Items.Any())
 {
     <p class="sub">No users have open tickets.</p>
 }
 else
 {
-    <div class="tbl">
-        <table>
-            <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Open tickets</th></tr></thead>
-            <tbody>
-                @foreach (var u in Model)
-                {
-                    <tr>
-                        <td>@u.FullName</td>
-                        <td>@u.Email</td>
-                        <td>@u.Department</td>
-                        <td>@u.RequestedTickets.Count(t => t.Status == TicketStatus.Open || t.Status == TicketStatus.InProgress)</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <div class="list-card">
+        <div class="tbl">
+            <table>
+                <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Open tickets</th></tr></thead>
+                <tbody>
+                    @foreach (var u in Model.Items)
+                    {
+                        <tr>
+                            <td>@u.FullName</td>
+                            <td>@u.Email</td>
+                            <td>@u.Department</td>
+                            <td>@u.RequestedTickets.Count(t => t.Status == TicketStatus.Open || t.Status == TicketStatus.InProgress)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <partial name="_Pager" model="Model" />
     </div>
 }
-<a class="btn ghost" asp-action="Index">Back to users</a>

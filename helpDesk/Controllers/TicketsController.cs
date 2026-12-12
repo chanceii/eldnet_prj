@@ -15,33 +15,15 @@ public class TicketsController : Controller
         _store = store;
     }
 
-    public IActionResult Index(string? search, TicketStatus? status, TicketPriority? priority)
+    public IActionResult Index(string? search, TicketStatus? status, TicketPriority? priority, int page = 1)
     {
-        var query = _store.Tickets.AsEnumerable();
-
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            var term = search.Trim();
-            query = query.Where(t =>
-                t.Subject.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                t.Description.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                (t.Requester?.FullName.Contains(term, StringComparison.OrdinalIgnoreCase) ?? false));
-        }
-
-        if (status.HasValue)
-            query = query.Where(t => t.Status == status.Value);
-
-        if (priority.HasValue)
-            query = query.Where(t => t.Priority == priority.Value);
-
         var vm = new TicketListViewModel
         {
             Search = search,
             Status = status,
             Priority = priority,
-            Tickets = query.OrderByDescending(t => t.CreatedAt).ToList()
+            Paging = _store.SearchTickets(search, status, priority, page, PagedResult.DefaultPageSize)
         };
-
         return View(vm);
     }
 

@@ -58,19 +58,42 @@ public class UserManagementTests : BaseTest
     [Test]
     public async Task TC05_UsersWithOpenTickets_Listed()
     {
-        var openA = await CreateRequesterAsync();
-        var openB = await CreateRequesterAsync();
-        var closedOnly = await CreateRequesterAsync();
+        var token = TestData.Unique("Assist");
+        var openA = token + "A";
+        var openB = token + "B";
+        var closedOnly = token + "C";
+        foreach (var name in new[] { openA, openB, closedOnly })
+            await UserForm.CreateAsync(name, name + "@company.test", "IT");
+
         await CreateTicketAsync(TestData.Unique("A"), requester: openA);
         await CreateTicketAsync(TestData.Unique("B"), requester: openB);
         var id = await CreateTicketAsync(TestData.Unique("C"), requester: closedOnly);
         await CloseTicketAsync(id);
 
         await UsersList.OpenAssistanceViewAsync();
+        await UsersList.SearchHereAsync(token);
 
         await Expect(UsersList.RowFor(openA)).ToHaveCountAsync(1);
         await Expect(UsersList.RowFor(openB)).ToHaveCountAsync(1);
         await Expect(UsersList.RowFor(closedOnly)).ToHaveCountAsync(0);
+    }
+
+    [Test]
+    public async Task TC05b_ActiveTicketsColumn_CountsOpenOnly()
+    {
+        var token = TestData.Unique("Count");
+        var openUser = token + "Open";
+        var closedUser = token + "Closed";
+        await UserForm.CreateAsync(openUser, openUser + "@company.test", "IT");
+        await UserForm.CreateAsync(closedUser, closedUser + "@company.test", "IT");
+
+        await CreateTicketAsync(TestData.Unique("OpenTicket"), requester: openUser);
+        var id = await CreateTicketAsync(TestData.Unique("ClosedTicket"), requester: closedUser);
+        await CloseTicketAsync(id);
+
+        await UsersList.SearchAsync(token);
+        await Expect(UsersList.ActiveTicketsCellFor(openUser)).ToHaveTextAsync("1");
+        await Expect(UsersList.ActiveTicketsCellFor(closedUser)).ToHaveTextAsync("0");
     }
 
 }

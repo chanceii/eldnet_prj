@@ -17,7 +17,11 @@ public class UsersPage : BasePage
         await Page.GetByPlaceholder("Search users").FillAsync(term);
         await Page.GetByRole(AriaRole.Button, new() { Name = "Search" }).ClickAsync();
     }
-
+    public async Task SearchHereAsync(string term)
+    {
+        await Page.GetByPlaceholder("Search users").FillAsync(term);
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Search" }).ClickAsync();
+    }
     public ILocator RowFor(string text) =>
         Page.GetByRole(AriaRole.Row).Filter(new() { HasText = text });
 
