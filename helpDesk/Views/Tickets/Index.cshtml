@@ -1,59 +1,80 @@
 ﻿@model TicketListViewModel
 @{
-    ViewData["Title"] = "All tickets";
+    ViewData["Title"] = "Tickets";
     ViewData["Noun"] = "tickets";
+    var filtered = !string.IsNullOrWhiteSpace(Model.Search) || Model.Status.HasValue || Model.Priority.HasValue;
+    var empty = filtered
+        ? new EmptyState("No tickets match these filters", "Try a different search, or clear the filters.", "Clear filters", Url.Action("Index"))
+        : new EmptyState("No tickets yet", "Tickets that people submit will show up here.", "New ticket", Url.Action("Create"));
 }
-<h2>All tickets</h2>
-<p class="sub">Search, filter, and open a ticket to work on it.</p>
-
-<form method="get" class="bar">
-    <input class="search" type="search" name="search" value="@Model.Search" placeholder="Search tickets" aria-label="Search tickets" />
-    <select name="status" style="width:auto" aria-label="Filter by status">
-        <option value="">All statuses</option>
-        @foreach (var s in Enum.GetValues<TicketStatus>())
-        {
-            <option value="@s" selected="@(Model.Status == s)">@s.GetDisplayName()</option>
-        }
-    </select>
-    <select name="priority" style="width:auto" aria-label="Filter by priority">
-        <option value="">All priorities</option>
-        @foreach (var p in Enum.GetValues<TicketPriority>())
-        {
-            <option value="@p" selected="@(Model.Priority == p)">@p.GetDisplayName()</option>
-        }
-    </select>
-    <button type="submit">Apply filters</button>
-    <a class="btn ghost" asp-action="Create">New ticket</a>
-</form>
-
-@if (!Model.Tickets.Any())
-{
-    <p class="sub">No tickets match these filters. Clear them or create a new ticket.</p>
-}
-else
-{
-    <div class="list-card">
-        <div class="tbl">
-            <table>
-                <thead>
-                    <tr><th>ID</th><th>Subject</th><th>Category</th><th>Requested by</th><th>Priority</th><th>Status</th><th>Assigned to</th></tr>
-                </thead>
-                <tbody>
-                    @foreach (var t in Model.Tickets)
-                    {
-                        <tr>
-                            <td>#@t.Id</td>
-                            <td><a asp-action="Details" asp-route-id="@t.Id">@t.Subject</a></td>
-                            <td>@t.Category.GetDisplayName()</td>
-                            <td>@t.Requester?.FullName</td>
-                            <td><span class="tag p-@t.Priority.ToString().ToLower()">@t.Priority.GetDisplayName()</span></td>
-                            <td><span class="tag s-@t.Status.ToString().ToLower()">@t.Status.GetDisplayName()</span></td>
-                            <td>@(t.Technician?.FullName ?? "Unassigned")</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+<div class="flex h-full flex-col gap-4">
+    <header class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <h1 class="m-0 text-2xl font-semibold tracking-tight text-slate-900">Tickets</h1>
+            <p class="m-0 mt-1 text-sm text-slate-500">Search, filter, and open a ticket to work on it.</p>
         </div>
+        <a asp-action="Create" class="ui-btn ui-btn-primary" data-testid="new-ticket">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            New ticket
+        </a>
+    </header>
+
+    <section class="ui-card flex min-h-0 flex-1 flex-col">
+        <form method="get" class="flex flex-wrap items-center gap-2 border-b border-slate-200 p-3">
+            <input class="ui-input min-w-0 flex-1 sm:max-w-sm" type="search" name="search" value="@Model.Search" placeholder="Search tickets" aria-label="Search tickets" />
+            <select class="ui-input" name="status" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                @foreach (var s in Enum.GetValues<TicketStatus>())
+                {
+                    <option value="@s" selected="@(Model.Status == s)">@s.GetDisplayName()</option>
+                }
+            </select>
+            <select class="ui-input" name="priority" aria-label="Filter by priority">
+                <option value="">All priorities</option>
+                @foreach (var p in Enum.GetValues<TicketPriority>())
+                {
+                    <option value="@p" selected="@(Model.Priority == p)">@p.GetDisplayName()</option>
+                }
+            </select>
+            <button type="submit" class="ui-btn ui-btn-secondary">Apply filters</button>
+            @if (filtered)
+            {
+                <a asp-action="Index" class="text-sm font-medium text-brand-700 no-underline hover:underline">Clear filters</a>
+            }
+        </form>
+
+        <div class="min-h-0 flex-1 overflow-auto">
+            @if (!Model.Tickets.Any())
+            {
+                <partial name="_EmptyState" model="empty" />
+            }
+            else
+            {
+                <table class="ui-table">
+                    <thead>
+                        <tr><th>ID</th><th>Subject</th><th>Category</th><th>Requested by</th><th>Priority</th><th>Status</th><th>Assigned to</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model.Tickets)
+                        {
+                            <tr>
+                                <td class="whitespace-nowrap font-mono text-slate-500">#@t.Id</td>
+                                <td class="max-w-[28rem] truncate">
+                                    <a asp-action="Details" asp-route-id="@t.Id" title="@t.Subject"
+                                       class="font-medium text-slate-900 no-underline hover:text-brand-700 hover:underline">@t.Subject</a>
+                                </td>
+                                <td>@t.Category.GetDisplayName()</td>
+                                <td>@t.Requester?.FullName</td>
+                                <td><partial name="_PriorityBadge" model="t.Priority" /></td>
+                                <td><partial name="_StatusBadge" model="t.Status" /></td>
+                                <td>@(t.Technician?.FullName ?? "Unassigned")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+
         <partial name="_Pager" model="Model.Paging" />
-    </div>
-}
+    </section>
+</div>

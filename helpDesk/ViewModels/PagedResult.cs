@@ -13,6 +13,7 @@ public abstract class PagedResult
     public bool HasNext => Page < TotalPages;
     public int FirstItem => TotalCount == 0 ? 0 : (Page - 1) * PageSize + 1;
     public int LastItem => Math.Min(Page * PageSize, TotalCount);
+    public int ItemsOnPage => TotalCount == 0 ? 0 : LastItem - FirstItem + 1;
 }
 
 public class PagedResult<T> : PagedResult

@@ -1,38 +1,132 @@
 ﻿@model DashboardViewModel
 @{
     ViewData["Title"] = "Dashboard";
-}
-<h2>Dashboard</h2>
-<p class="sub">Where support requests stand right now.</p>
+    var total = Model.Open + Model.InProgress + Model.Resolved + Model.Closed;
+    int Pct(int n) => total == 0 ? 0 : (int)Math.Round(n * 100.0 / total);
 
-<div class="stats">
-    <div class="stat open"><b>@Model.Open</b><span>Open</span></div>
-    <div class="stat prog"><b>@Model.InProgress</b><span>In progress</span></div>
-    <div class="stat done"><b>@Model.Resolved</b><span>Resolved</span></div>
-    <div class="stat closed"><b>@Model.Closed</b><span>Closed</span></div>
-</div>
-
-<h3>Needs attention</h3>
-@if (!Model.NeedsAttention.Any())
-{
-    <p class="sub">No high-priority tickets are waiting. Nice work.</p>
+    var stats = new[]
+    {
+        new { Label = "Open", Count = Model.Open, Status = TicketStatus.Open, Hint = "Waiting for a technician",
+              Bar = "bg-st-open", Top = "bg-st-open", Chip = "bg-st-open/10 text-st-open",
+              Icon = "<circle cx='12' cy='12' r='9'/><path d='M12 7.5v5'/><path d='M12 16h.01'/>" },
+        new { Label = "In progress", Count = Model.InProgress, Status = TicketStatus.InProgress, Hint = "Being worked on right now",
+              Bar = "bg-st-prog", Top = "bg-st-prog", Chip = "bg-st-prog/10 text-st-prog",
+              Icon = "<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>" },
+        new { Label = "Resolved", Count = Model.Resolved, Status = TicketStatus.Done, Hint = "Fixed, waiting to be closed",
+              Bar = "bg-st-done", Top = "bg-st-done", Chip = "bg-st-done/10 text-st-done",
+              Icon = "<circle cx='12' cy='12' r='9'/><path d='M8 12.5l2.7 2.7L16 9.5'/>" },
+        new { Label = "Closed", Count = Model.Closed, Status = TicketStatus.Closed, Hint = "Done and archived",
+              Bar = "bg-st-closed", Top = "bg-st-closed", Chip = "bg-st-closed/10 text-st-closed",
+              Icon = "<rect x='3.5' y='4' width='17' height='5' rx='1.5'/><path d='M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9'/><path d='M10 13h4'/>" }
+    };
 }
-else
-{
-    <div class="tbl">
-        <table>
-            <thead><tr><th>ID</th><th>Subject</th><th>Priority</th><th>Assigned to</th></tr></thead>
-            <tbody>
-                @foreach (var t in Model.NeedsAttention)
-                {
-                    <tr>
-                        <td>#@t.Id</td>
-                        <td><a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.Id">@t.Subject</a></td>
-                        <td><span class="tag p-@t.Priority.ToString().ToLower()">@t.Priority.GetDisplayName()</span></td>
-                        <td>@(t.Technician?.FullName ?? "Unassigned")</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+<div class="flex flex-col gap-5">
+    <header class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <h1 class="m-0 text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
+            <p class="m-0 mt-1 text-sm text-slate-500">Where support requests stand right now.</p>
+        </div>
+        <a asp-controller="Tickets" asp-action="Create" class="ui-btn ui-btn-primary" data-testid="new-ticket">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            New ticket
+        </a>
+    </header>
+
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        @foreach (var s in stats)
+        {
+            <a asp-controller="Tickets" asp-action="Index" asp-route-status="@s.Status"
+               class="ui-card relative block overflow-hidden p-5 no-underline transition hover:-translate-y-0.5 hover:shadow-md"
+               data-testid="stat-card">
+                <span class="absolute inset-x-0 top-0 h-1 @s.Top"></span>
+                <div class="flex items-start justify-between">
+                    <p class="m-0 text-xs font-semibold uppercase tracking-wider text-slate-500">@s.Label</p>
+                    <span class="grid h-9 w-9 place-items-center rounded-lg @s.Chip">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(s.Icon)</svg>
+                    </span>
+                </div>
+                <p class="m-0 mt-3 font-mono text-5xl font-semibold tabular-nums text-slate-900 sm:text-6xl">@s.Count</p>
+                <p class="m-0 mt-1 text-sm text-slate-500">@s.Hint</p>
+            </a>
+        }
     </div>
-}
+
+    <section class="ui-card p-5">
+        <div class="flex items-baseline justify-between">
+            <h2 class="m-0 text-base font-semibold text-slate-900">Status mix</h2>
+            <span class="font-mono text-sm text-slate-500">@total total</span>
+        </div>
+        <div class="mt-3 flex h-2.5 overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Ticket status mix">
+            @foreach (var s in stats.Where(x => x.Count > 0))
+            {
+                <div class="@s.Bar" style="flex:@s.Count 1 0%" title="@s.Label: @s.Count"></div>
+            }
+        </div>
+        <ul class="m-0 mt-3 flex list-none flex-wrap gap-x-6 gap-y-1 p-0 text-sm text-slate-600">
+            @foreach (var s in stats)
+            {
+                <li class="flex items-center gap-2">
+                    <span class="h-2 w-2 rounded-full @s.Bar"></span>
+                    @s.Label
+                    <span class="font-mono text-slate-400">@Pct(s.Count)%</span>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <div class="grid gap-4 lg:grid-cols-5">
+        <section class="ui-card lg:col-span-3">
+            <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+                <h2 class="m-0 text-base font-semibold text-slate-900">Needs attention</h2>
+                <a asp-controller="Tickets" asp-action="Index" asp-route-priority="@TicketPriority.High"
+                   class="text-sm font-medium text-brand-700 no-underline hover:underline">View all high priority</a>
+            </div>
+            @if (!Model.NeedsAttention.Any())
+            {
+                <p class="m-0 px-4 py-10 text-center text-sm text-slate-500">No high-priority tickets are waiting. Nice work.</p>
+            }
+            else
+            {
+                <ul class="m-0 list-none divide-y divide-slate-100 p-0">
+                    @foreach (var t in Model.NeedsAttention)
+                    {
+                        <li class="flex items-center gap-3 px-4 py-3">
+                            <span class="w-12 shrink-0 font-mono text-xs text-slate-400">#@t.Id</span>
+                            <a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.Id"
+                               class="min-w-0 flex-1 truncate font-medium text-slate-900 no-underline hover:text-brand-700">@t.Subject</a>
+                            <span class="hidden text-sm text-slate-500 sm:inline">@(t.Technician?.FullName ?? "Unassigned")</span>
+                            <partial name="_PriorityBadge" model="t.Priority" />
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+
+        <section class="ui-card lg:col-span-2">
+            <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+                <h2 class="m-0 text-base font-semibold text-slate-900">Recent tickets</h2>
+                <a asp-controller="Tickets" asp-action="Index" class="text-sm font-medium text-brand-700 no-underline hover:underline">View all</a>
+            </div>
+            @if (!Model.Recent.Any())
+            {
+                <p class="m-0 px-4 py-10 text-center text-sm text-slate-500">No tickets yet.</p>
+            }
+            else
+            {
+                <ul class="m-0 list-none divide-y divide-slate-100 p-0">
+                    @foreach (var t in Model.Recent)
+                    {
+                        <li class="flex items-center gap-3 px-4 py-3">
+                            <div class="min-w-0 flex-1">
+                                <a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.Id"
+                                   class="block truncate font-medium text-slate-900 no-underline hover:text-brand-700">@t.Subject</a>
+                                <span class="font-mono text-xs text-slate-400">#@t.Id · @t.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</span>
+                            </div>
+                            <partial name="_StatusBadge" model="t.Status" />
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    </div>
+</div>

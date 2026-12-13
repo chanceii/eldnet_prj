@@ -1,44 +1,77 @@
 ﻿@model PagedResult<AppUser>
 @{
     ViewData["Title"] = "Users";
+    ViewData["Noun"] = "users";
+    var search = (string?)ViewBag.Search;
     bool Active(Ticket t) => t.Status == TicketStatus.Open || t.Status == TicketStatus.InProgress;
+    var empty = new EmptyState("No users found.",
+        string.IsNullOrWhiteSpace(search) ? "Add the first user to get started." : "Try a different search, or add a new user.",
+        "Add user", Url.Action("Create"));
 }
-<h2>Users</h2>
-<p class="sub">Employees who can request help, and the technicians who resolve tickets.</p>
-
-<form method="get" class="bar">
-    <input class="search" type="search" name="search" value="@ViewBag.Search" placeholder="Search users" aria-label="Search users" />
-    <button type="submit">Search</button>
-    <a class="btn ghost" asp-action="Create">Add user</a>
-    <a class="btn ghost" asp-action="NeedsAssistance">Users needing assistance</a>
-</form>
-
-@if (!Model.Items.Any())
-{
-    <p class="sub">No users found.</p>
-}
-else
-{
-    <div class="list-card">
-        <div class="tbl">
-            <table>
-                <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Active tickets</th><th>Status</th><th></th></tr></thead>
-                <tbody>
-                    @foreach (var u in Model.Items)
-                    {
-                        <tr>
-                            <td>@u.FullName</td>
-                            <td>@u.Email</td>
-                            <td>@u.Department</td>
-                            <td>@u.Role</td>
-                            <td>@(u.Role == UserRole.Technician ? u.AssignedTickets.Count(Active) : u.RequestedTickets.Count(Active))</td>
-                            <td>@(u.IsActive ? "Active" : "Inactive")</td>
-                            <td><a asp-action="Edit" asp-route-id="@u.Id">Edit</a></td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+<div class="flex h-full flex-col gap-4">
+    <header class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <h1 class="m-0 text-2xl font-semibold tracking-tight text-slate-900">Users</h1>
+            <p class="m-0 mt-1 text-sm text-slate-500">Employees who can request help, and the technicians who resolve tickets.</p>
         </div>
+        <a asp-action="Create" class="ui-btn ui-btn-primary" data-testid="add-user">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            Add user
+        </a>
+    </header>
+
+    <section class="ui-card flex min-h-0 flex-1 flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-3">
+            <nav class="flex items-center gap-1" aria-label="User views">
+                <a asp-action="Index" class="ui-tab" aria-current="page">All users</a>
+                <a asp-action="NeedsAssistance" class="ui-tab">Needs assistance</a>
+            </nav>
+            <form method="get" class="flex items-center gap-2">
+                <input class="ui-input w-64" type="search" name="search" value="@search" placeholder="Search users" aria-label="Search users" />
+                <button type="submit" class="ui-btn ui-btn-secondary">Search</button>
+            </form>
+        </div>
+
+        <div class="min-h-0 flex-1 overflow-auto">
+            @if (!Model.Items.Any())
+            {
+                <partial name="_EmptyState" model="empty" />
+            }
+            else
+            {
+                <table class="ui-table">
+                    <thead>
+                        <tr><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Active tickets</th><th>Status</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var u in Model.Items)
+                        {
+                            <tr>
+                                <td class="font-medium text-slate-900">@u.FullName</td>
+                                <td>@u.Email</td>
+                                <td>@u.Department</td>
+                                <td>@u.Role</td>
+                                <td class="font-mono">@(u.Role == UserRole.Technician ? u.AssignedTickets.Count(Active) : u.RequestedTickets.Count(Active))</td>
+                                <td>
+                                    @if (u.IsActive)
+                                    {
+                                        <span class="ui-badge s-done">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="ui-badge s-closed">Inactive</span>
+                                    }
+                                </td>
+                                <td class="text-right">
+                                    <a asp-action="Edit" asp-route-id="@u.Id" class="font-medium text-brand-700 no-underline hover:underline">Edit</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+
         <partial name="_Pager" model="Model" />
-    </div>
-}
+    </section>
+</div>

@@ -1,0 +1,152 @@
+@layer theme, base, legacy, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "../wwwroot/css/site.css" layer(legacy);
+
+@source "../Views";
+@source "../wwwroot/js";
+
+@theme {
+    --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --color-brand-50: #eaf6f7;
+    --color-brand-100: #cdeaec;
+    --color-brand-600: #0e7c86;
+    --color-brand-700: #0b646c;
+    --color-st-open: #b45309;
+    --color-st-prog: #1d4ed8;
+    --color-st-done: #15803d;
+    --color-st-closed: #5d6b78;
+    --color-pr-high: #b91c1c;
+    --color-pr-med: #b45309;
+    --color-pr-low: #5d6b78;
+}
+
+@layer base {
+    *, ::before, ::after {
+        box-sizing: border-box;
+    }
+}
+
+@layer components {
+    /* Switch off old site.css rules on the shell (SVG icons excluded) */
+    body, #nav-toggle, #app-sidebar, #app-sidebar *:not(svg, svg *),
+    #app-topbar, #app-topbar *:not(svg, svg *), #app-overlay, #app-main {
+        all: revert;
+    }
+
+    .ui-btn {
+        @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 text-sm font-semibold no-underline transition-colors;
+    }
+
+        .ui-btn:focus-visible {
+            @apply outline-2 outline-offset-2 outline-brand-600;
+        }
+
+    .ui-btn-primary {
+        @apply border-brand-600 bg-brand-600 text-white hover:border-brand-700 hover:bg-brand-700;
+    }
+
+    .ui-btn-secondary {
+        @apply border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+    }
+
+    .ui-input {
+        @apply h-10 w-auto rounded-lg border border-slate-300 bg-white px-3 py-0 text-sm text-slate-800 placeholder:text-slate-400;
+    }
+
+        .ui-input:focus {
+            @apply border-brand-600 outline-2 outline-offset-0 outline-brand-600;
+        }
+
+    .ui-card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+    }
+
+    .ui-badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+        border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    }
+
+        .ui-badge::before {
+            content: "";
+            width: .375rem;
+            height: .375rem;
+            border-radius: 9999px;
+            background: currentColor;
+        }
+
+        .ui-badge.s-open {
+            @apply bg-st-open/10 text-st-open;
+        }
+
+        .ui-badge.s-inprogress {
+            @apply bg-st-prog/10 text-st-prog;
+        }
+
+        .ui-badge.s-done {
+            @apply bg-st-done/10 text-st-done;
+        }
+
+        .ui-badge.s-closed {
+            @apply bg-st-closed/10 text-st-closed;
+        }
+
+        .ui-badge.p-high {
+            @apply bg-pr-high/10 text-pr-high;
+        }
+
+        .ui-badge.p-medium {
+            @apply bg-pr-med/10 text-pr-med;
+        }
+
+        .ui-badge.p-low {
+            @apply bg-pr-low/10 text-pr-low;
+        }
+
+    .ui-table {
+        @apply w-full overflow-visible rounded-none border-0 bg-transparent text-sm;
+        border-collapse: collapse;
+    }
+
+        .ui-table thead th {
+            @apply sticky top-0 z-10 border-b border-slate-200 bg-slate-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500;
+        }
+
+        .ui-table tbody td {
+            @apply border-b border-slate-100 px-4 py-3 align-middle text-slate-700;
+        }
+
+        .ui-table tbody tr:hover td {
+            @apply bg-slate-50;
+        }
+
+        .ui-table tbody tr:last-child td {
+            @apply border-b-0;
+        }
+
+    .ui-tab {
+        @apply inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 no-underline transition-colors hover:bg-slate-100 hover:text-slate-900;
+    }
+
+        .ui-tab[aria-current="page"] {
+            @apply bg-brand-50 text-brand-700;
+        }
+
+    .ui-page {
+        @apply inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 no-underline transition-colors;
+    }
+
+    a.ui-page:hover {
+        @apply border-slate-300 bg-slate-50;
+    }
+
+    .ui-page-on {
+        @apply border-brand-600 bg-brand-600 text-white;
+    }
+
+    .ui-page-off {
+        @apply pointer-events-none opacity-40;
+    }
+}

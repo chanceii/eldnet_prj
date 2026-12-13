@@ -1,7 +1,9 @@
 ﻿@{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
-    var action = ViewContext.RouteData.Values["action"]?.ToString();
-    string On(bool active) => active ? "on" : "";
+    bool Is(string name) => string.Equals(controller, name, StringComparison.OrdinalIgnoreCase);
+    string NavClass(bool active) =>
+        "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors " +
+        (active ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900");
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -9,18 +11,62 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] - IT Help Desk</title>
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
 </head>
-<body>
-    <nav aria-label="Main">
-        <h1>IT Help Desk</h1>
-        <a class="@On(controller == "Home")" asp-controller="Home" asp-action="Index">Dashboard</a>
-        <a class="@On(controller == "Tickets" && action != "Create")" asp-controller="Tickets" asp-action="Index">All tickets</a>
-        <a class="@On(controller == "Tickets" && action == "Create")" asp-controller="Tickets" asp-action="Create">New ticket</a>
-        <a class="@On(controller == "Users")" asp-controller="Users" asp-action="Index">Users</a>
-    </nav>
-    <main>
-        @RenderBody()
-    </main>
+<body class="m-0 h-dvh overflow-hidden bg-slate-50 font-sans text-sm text-slate-800 antialiased">
+    <div id="app-shell" class="flex h-full">
+        <input id="nav-toggle" type="checkbox" class="peer sr-only" aria-label="Toggle menu" />
+
+        <aside id="app-sidebar"
+               class="fixed inset-y-0 left-0 z-40 flex w-60 -translate-x-full flex-col overflow-y-auto border-r border-slate-200 bg-white transition-transform duration-200 ease-out peer-checked:translate-x-0 md:static md:z-auto md:w-56 md:shrink-0 md:translate-x-0">
+            <div class="flex h-14 shrink-0 items-center gap-2 border-b border-slate-200 px-4">
+                <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-xs font-bold text-white" aria-hidden="true">HD</span>
+                <a asp-controller="Home" asp-action="Index" class="text-sm font-semibold tracking-tight text-slate-900 no-underline">IT Help Desk</a>
+            </div>
+
+            <nav aria-label="Main" class="flex-1 p-3">
+                <ul class="m-0 flex list-none flex-col gap-1 p-0">
+                    <li>
+                        <a asp-controller="Home" asp-action="Index" class="@NavClass(Is("Home"))" aria-current="@(Is("Home") ? "page" : null)">
+                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Tickets" asp-action="Index" class="@NavClass(Is("Tickets"))" aria-current="@(Is("Tickets") ? "page" : null)">
+                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V7z" /><path d="M13 5v14" stroke-dasharray="2 2" /></svg>
+                            Tickets
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Users" asp-action="Index" class="@NavClass(Is("Users"))" aria-current="@(Is("Users") ? "page" : null)">
+                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7" /><path d="M18 14.2A6.5 6.5 0 0 1 21.5 20" /></svg>
+                            Users
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <label id="app-overlay" for="nav-toggle" aria-hidden="true"
+               class="pointer-events-none fixed inset-0 z-30 bg-slate-900/40 opacity-0 transition-opacity peer-checked:pointer-events-auto peer-checked:opacity-100 md:hidden"></label>
+
+        <div class="flex min-w-0 flex-1 flex-col">
+            <header id="app-topbar" class="flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-4 md:hidden">
+                <label for="nav-toggle" class="grid h-9 w-9 cursor-pointer place-items-center rounded-lg text-slate-600 hover:bg-slate-100">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    <span class="sr-only">Menu</span>
+                </label>
+                <span class="text-sm font-semibold text-slate-900">IT Help Desk</span>
+            </header>
+
+            <main id="app-main" class="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
 </body>
-</html>
+</html>     

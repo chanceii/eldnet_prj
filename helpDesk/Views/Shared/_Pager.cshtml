@@ -18,48 +18,56 @@
         else if (pages[^1] != 0)
             pages.Add(0);
     }
+
+    var noun = ViewData["Noun"] as string ?? "items";
+    var label = Model.TotalCount == 1 && noun.EndsWith("s") ? noun[..^1] : noun;
 }
 @if (Model.TotalCount > 0)
 {
-    <div class="pager" data-testid="pager">
-        <p class="pager-summary" data-testid="pager-summary">Showing @(Model.FirstItem)–@(Model.LastItem) of @Model.TotalCount</p>
-        @if (Model.TotalPages > 1)
-        {
-            <nav class="pager-nav" aria-label="Pagination">
-                @if (Model.HasPrevious)
-                {
-                    <a class="pager-btn" href="@PageUrl(Model.Page - 1)" rel="prev" data-testid="pager-prev">Previous</a>
-                }
-                else
-                {
-                    <span class="pager-btn disabled" aria-disabled="true" data-testid="pager-prev">Previous</span>
-                }
+    <div class="shrink-0 border-t border-slate-200 px-4 py-3" data-testid="pager">
+        <div class="grid items-center gap-2 sm:grid-cols-[1fr_auto_1fr]">
+            <span class="hidden sm:block"></span>
 
-                @foreach (var n in pages)
+            <nav class="flex flex-wrap items-center justify-center gap-1.5" aria-label="Pagination">
+                @if (Model.TotalPages > 1)
                 {
-                    if (n == 0)
+                    @if (Model.HasPrevious)
                     {
-                        <span class="pager-gap">…</span>
-                    }
-                    else if (n == Model.Page)
-                    {
-                        <span class="pager-btn current" aria-current="page" data-testid="pager-page">@n</span>
+                        <a class="ui-page" href="@PageUrl(Model.Page - 1)" rel="prev" data-testid="pager-prev">Previous</a>
                     }
                     else
                     {
-                        <a class="pager-btn" href="@PageUrl(n)" data-testid="pager-page">@n</a>
+                        <span class="ui-page ui-page-off" aria-disabled="true" data-testid="pager-prev">Previous</span>
+                    }
+
+                    @foreach (var n in pages)
+                    {
+                        if (n == 0)
+                        {
+                            <span class="px-1 text-slate-400">…</span>
+                        }
+                        else if (n == Model.Page)
+                        {
+                            <span class="ui-page ui-page-on" aria-current="page" data-testid="pager-page">@n</span>
+                        }
+                        else
+                        {
+                            <a class="ui-page" href="@PageUrl(n)" data-testid="pager-page">@n</a>
+                        }
+                    }
+
+                    @if (Model.HasNext)
+                    {
+                        <a class="ui-page" href="@PageUrl(Model.Page + 1)" rel="next" data-testid="pager-next">Next</a>
+                    }
+                    else
+                    {
+                        <span class="ui-page ui-page-off" aria-disabled="true" data-testid="pager-next">Next</span>
                     }
                 }
-
-                @if (Model.HasNext)
-                {
-                    <a class="pager-btn" href="@PageUrl(Model.Page + 1)" rel="next" data-testid="pager-next">Next</a>
-                }
-                else
-                {
-                    <span class="pager-btn disabled" aria-disabled="true" data-testid="pager-next">Next</span>
-                }
             </nav>
-        }
+
+            <p class="m-0 text-center text-sm text-slate-500 sm:text-right" data-testid="pager-summary">Showing @Model.ItemsOnPage of @Model.TotalCount @label</p>
+        </div>
     </div>
 }

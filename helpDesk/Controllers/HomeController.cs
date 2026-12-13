@@ -26,6 +26,10 @@ public class HomeController : Controller
                 .Where(t => t.Priority == TicketPriority.High && t.Status != TicketStatus.Closed)
                 .OrderByDescending(t => t.CreatedAt)
                 .Take(8)
+                .ToList(),
+            Recent = _store.Tickets
+                .OrderByDescending(t => t.CreatedAt)
+                .Take(6)
                 .ToList()
         };
 

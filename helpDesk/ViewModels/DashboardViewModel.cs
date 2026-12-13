@@ -9,5 +9,6 @@ namespace helpDesk.ViewModels
         public int Resolved { get; set; }
         public int Closed { get; set; }
         public List<Ticket> NeedsAttention { get; set; } = new();
+        public List<Ticket> Recent { get; set; } = new();
     }
 }
