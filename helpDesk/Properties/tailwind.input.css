@@ -1,4 +1,4 @@
-@layer theme, base, legacy, components, utilities;
+@layer theme, base, legacy, neutralize,components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
@@ -28,13 +28,17 @@
         box-sizing: border-box;
     }
 }
-
-@layer components {
-    /* Switch off old site.css rules on the shell (SVG icons excluded) */
+@layer neutralize {
     body, #nav-toggle, #app-sidebar, #app-sidebar *:not(svg, svg *),
     #app-topbar, #app-topbar *:not(svg, svg *), #app-overlay, #app-main {
         all: revert;
     }
+
+        /* the old site.css styles every <nav> as a dark sidebar */
+        #app-main nav, #app-main nav * {
+            all: revert;
+        }
+}
 
     .ui-btn {
         @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 text-sm font-semibold no-underline transition-colors;
@@ -125,17 +129,12 @@
         .ui-table tbody tr:last-child td {
             @apply border-b-0;
         }
-
     .ui-tab {
-        @apply inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 no-underline transition-colors hover:bg-slate-100 hover:text-slate-900;
+        @apply inline-flex items-center whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 no-underline transition-colors hover:bg-slate-100 hover:text-slate-900;
     }
 
-        .ui-tab[aria-current="page"] {
-            @apply bg-brand-50 text-brand-700;
-        }
-
     .ui-page {
-        @apply inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 no-underline transition-colors;
+        @apply inline-flex h-9 min-w-9 items-center justify-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 no-underline transition-colors;
     }
 
     a.ui-page:hover {
@@ -149,4 +148,4 @@
     .ui-page-off {
         @apply pointer-events-none opacity-40;
     }
-}
+

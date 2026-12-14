@@ -24,11 +24,11 @@
 }
 @if (Model.TotalCount > 0)
 {
-    <div class="shrink-0 border-t border-slate-200 px-4 py-3" data-testid="pager">
-        <div class="grid items-center gap-2 sm:grid-cols-[1fr_auto_1fr]">
-            <span class="hidden sm:block"></span>
+    <div class="shrink-0 border-t border-slate-200 bg-white px-4 py-3" data-testid="pager">
+        <div class="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+            <p class="order-2 m-0 text-center text-sm text-slate-500 sm:order-1 sm:text-left" data-testid="pager-summary">Showing @Model.ItemsOnPage of @Model.TotalCount @label</p>
 
-            <nav class="flex flex-wrap items-center justify-center gap-1.5" aria-label="Pagination">
+            <nav class="order-1 flex flex-wrap items-center justify-center gap-2 sm:order-2 sm:flex-nowrap" aria-label="Pagination">
                 @if (Model.TotalPages > 1)
                 {
                     @if (Model.HasPrevious)
@@ -67,7 +67,8 @@
                 }
             </nav>
 
-            <p class="m-0 text-center text-sm text-slate-500 sm:text-right" data-testid="pager-summary">Showing @Model.ItemsOnPage of @Model.TotalCount @label</p>
+            <span class="order-3 hidden sm:block"></span>
         </div>
+        <p class="m-0  border-slate-100 py-2 text-center text-xs tracking-wide text-slate-400" data-testid="list-end">Nothing follows</p>
     </div>
 }
