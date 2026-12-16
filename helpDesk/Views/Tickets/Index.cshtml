@@ -58,7 +58,7 @@
                         @foreach (var t in Model.Tickets)
                         {
                             <tr>
-                                <td class="whitespace-nowrap font-mono text-slate-500">#@t.Id</td>
+                                <td class="whitespace-nowrap font-mono text-slate-500">@Codes.ForTicket(t.Id)</td>
                                 <td class="max-w-[28rem] truncate">
                                     <a asp-action="Details" asp-route-id="@t.Id" title="@t.Subject"
                                        class="font-medium text-slate-900 no-underline hover:text-brand-700 hover:underline">@t.Subject</a>

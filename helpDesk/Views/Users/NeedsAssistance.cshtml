@@ -42,7 +42,10 @@
                         @foreach (var u in Model.Items)
                         {
                             <tr>
-                                <td class="font-medium text-slate-900">@u.FullName</td>
+                                <td class="font-medium text-slate-900">
+                                    @u.FullName
+                                    <span class="block font-mono text-xs font-normal text-slate-400">@Codes.ForUser(u.Id)</span>
+                                </td>
                                 <td>@u.Email</td>
                                 <td>@u.Department</td>
                                 <td class="font-mono">@u.RequestedTickets.Count(t => t.Status == TicketStatus.Open || t.Status == TicketStatus.InProgress)</td>

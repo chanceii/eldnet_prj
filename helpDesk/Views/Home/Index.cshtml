@@ -91,7 +91,7 @@
                     @foreach (var t in Model.NeedsAttention)
                     {
                         <li class="flex items-center gap-3 px-4 py-3">
-                            <span class="w-12 shrink-0 font-mono text-xs text-slate-400">#@t.Id</span>
+                            <span class="w-16 shrink-0 font-mono text-xs text-slate-400">@Codes.ForTicket(t.Id)</span>
                             <a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.Id"
                                class="min-w-0 flex-1 truncate font-medium text-slate-900 no-underline hover:text-brand-700">@t.Subject</a>
                             <span class="hidden text-sm text-slate-500 sm:inline">@(t.Technician?.FullName ?? "Unassigned")</span>
@@ -120,7 +120,7 @@
                             <div class="min-w-0 flex-1">
                                 <a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.Id"
                                    class="block truncate font-medium text-slate-900 no-underline hover:text-brand-700">@t.Subject</a>
-                                <span class="font-mono text-xs text-slate-400">#@t.Id · @t.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</span>
+                                <span class="font-mono text-xs text-slate-400">@Codes.ForTicket(t.Id)· @t.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</span>
                             </div>
                             <partial name="_StatusBadge" model="t.Status" />
                         </li>
