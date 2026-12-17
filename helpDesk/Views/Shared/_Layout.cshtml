@@ -21,6 +21,7 @@
         <input id="nav-toggle" type="checkbox" class="peer sr-only" aria-label="Toggle menu" />
 
         <aside id="app-sidebar"
+
                class="fixed inset-y-0 left-0 z-40 flex w-60 -translate-x-full flex-col overflow-y-auto border-r border-slate-200 bg-white transition-transform duration-200 ease-out peer-checked:translate-x-0 md:static md:z-auto md:w-56 md:shrink-0 md:translate-x-0">
             <div class="flex h-14 shrink-0 items-center gap-2 border-b border-slate-200 px-4">
                 <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-xs font-bold text-white" aria-hidden="true">HD</span>
@@ -49,6 +50,14 @@
                     </li>
                 </ul>
             </nav>
+
+            <div class="border-t border-slate-200 p-3">
+                <p class="m-0 mb-2 truncate text-sm text-slate-600">@User.Identity?.Name</p>
+                <form asp-controller="Account" asp-action="SignOut" method="post" class="m-0">
+                    <button type="submit" class="ui-btn ui-btn-secondary w-full">Sign out</button>
+                </form>
+            </div>
+
         </aside>
 
         <label id="app-overlay" for="nav-toggle" aria-hidden="true"

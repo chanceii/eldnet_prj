@@ -1,0 +1,26 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in - IT Help Desk</title>
+    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
+</head>
+<body class="m-0 grid min-h-dvh place-items-center bg-slate-50 p-4 font-sans text-sm text-slate-800">
+    <main class="ui-card w-full max-w-sm p-6">
+        <h1 class="m-0 mb-4 text-xl font-semibold">Sign in</h1>
+        @if (ViewBag.Error is string error)
+        {
+            <p class="text-red-700" role="alert" data-testid="signin-error">@error</p>
+        }
+        <form asp-action="SignIn" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post" class="flex flex-col gap-3">
+            <label for="email">Email</label>
+            <input class="ui-input" id="email" name="email" type="email" required autofocus />
+            <button type="submit" class="ui-btn ui-btn-primary">Sign in</button>
+        </form>
+    </main>
+</body>
+</html>
