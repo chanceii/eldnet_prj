@@ -2,35 +2,39 @@
 @{
     ViewData["Title"] = Codes.ForRequest(Model.Id);
 }
-<h1>@Codes.ForRequest(Model.Id) @Model.Subject</h1>
-<p>@Model.Name (@Model.Email), @Model.Department, @Model.Category.GetDisplayName()</p>
-<p>@Model.Description</p>
-@if (TempData["Error"] is string error)
-{
-    <p class="err" id="form-error" role="alert">@error</p>
-}
-@if (Model.Status == RequestStatus.Pending)
-{
-    <form asp-action="Convert" asp-route-id="@Model.Id" method="post" class="ui-card mb-3 p-4">
-        <label for="priority">Priority</label>
-        <select class="ui-input" id="priority" name="priority">
-            <option value="Low">Low</option>
-            <option value="Medium" selected>Medium</option>
-            <option value="High">High</option>
-        </select>
-        <button type="submit" class="ui-btn ui-btn-primary">Convert to ticket</button>
-    </form>
-    <form asp-action="Reject" asp-route-id="@Model.Id" method="post" class="ui-card p-4">
-        <label for="reason">Reason</label>
-        <input class="ui-input" id="reason" name="reason" maxlength="500" />
-        <button type="submit" class="ui-btn ui-btn-secondary">Reject request</button>
-    </form>
-}
-else
-{
-    <p data-testid="request-status">@Model.Status</p>
-    if (Model.TicketId != null)
+<div class="ui-clean mx-auto flex max-w-2xl flex-col gap-4">
+    <h1 class="m-0 text-2xl font-semibold text-slate-900">@Codes.ForRequest(Model.Id) @Model.Subject</h1>
+    <section class="ui-card p-5">
+        <p class="mt-0 text-slate-500">@Model.Name (@Model.Email), @Model.Department, @Model.Category.GetDisplayName()</p>
+        <p class="mb-0 whitespace-pre-line">@Model.Description</p>
+    </section>
+    @if (TempData["Error"] is string error)
     {
-        <a asp-controller="Tickets" asp-action="Details" asp-route-id="@Model.TicketId">@Codes.ForTicket(Model.TicketId.Value)</a>
+        <p class="err m-0 text-red-700" id="form-error" role="alert">@error</p>
     }
-}
+    @if (Model.Status == RequestStatus.Pending)
+    {
+        <form asp-action="Convert" asp-route-id="@Model.Id" method="post" class="ui-card flex flex-col gap-3 p-5" data-testid="convert-form">
+            <label for="priority">Priority</label>
+            <select class="ui-input w-full" id="priority" name="priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+            <button type="submit" class="ui-btn ui-btn-primary self-start">Convert to ticket</button>
+        </form>
+        <form asp-action="Reject" asp-route-id="@Model.Id" method="post" class="ui-card flex flex-col gap-3 p-5" data-testid="reject-form">
+            <label for="reason">Reason</label>
+            <input class="ui-input w-full" id="reason" name="reason" maxlength="500" />
+            <button type="submit" class="ui-btn ui-btn-secondary self-start">Reject request</button>
+        </form>
+    }
+    else
+    {
+        <p data-testid="request-status">@Model.Status</p>
+        if (Model.TicketId != null)
+        {
+            <a class="text-brand-700" asp-controller="Tickets" asp-action="Details" asp-route-id="@Model.TicketId">@Codes.ForTicket(Model.TicketId.Value)</a>
+        }
+    }
+</div>

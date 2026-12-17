@@ -2,28 +2,32 @@
 @{
     ViewData["Title"] = "Requests"; ViewData["Noun"] = "requests";
 }
-<h1>Requests</h1>
-<section class="ui-card">
-    @if (!Model.Items.Any())
-    {
-        <partial name="_EmptyState" model='new EmptyState("No requests yet", "Public requests show up here.")' />
-    }
-    else
-    {
-        <table class="ui-table">
-            <thead><tr><th>Code</th><th>Subject</th><th>From</th><th>Status</th></tr></thead>
-            <tbody>
-                @foreach (var r in Model.Items)
-                {
-                    <tr>
-                        <td>@Codes.ForRequest(r.Id)</td>
-                        <td><a asp-action="Review" asp-route-id="@r.Id">@r.Subject</a></td>
-                        <td>@r.Name</td>
-                        <td>@r.Status</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    }   
-    <partial name="_Pager" model="Model" />
-</section>
+<div class="ui-clean flex flex-col gap-4">
+    <h1 class="m-0 text-2xl font-semibold text-slate-900">Requests</h1>
+    <section class="ui-card" data-testid="request-queue">
+        @if (!Model.Items.Any())
+        {
+            <partial name="_EmptyState" model='new EmptyState("No requests yet", "Public requests show up here.")' />
+        }
+        else
+        {
+            <div class="overflow-x-auto">
+                <table class="ui-table">
+                    <thead><tr><th>Code</th><th>Subject</th><th>From</th><th>Status</th></tr></thead>
+                    <tbody>
+                        @foreach (var r in Model.Items)
+                        {
+                            <tr>
+                                <td class="font-mono">@Codes.ForRequest(r.Id)</td>
+                                <td><a class="font-medium text-brand-700" asp-action="Review" asp-route-id="@r.Id">@r.Subject</a></td>
+                                <td>@r.Name</td>
+                                <td><span class="ui-badge @(r.Status == RequestStatus.Pending ? "s-open" : "s-closed")">@r.Status</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        <partial name="_Pager" model="Model" />
+    </section>
+</div>
