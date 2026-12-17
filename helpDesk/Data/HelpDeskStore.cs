@@ -153,7 +153,7 @@ public class HelpDeskStore
     }
 
     public PagedResult<Ticket> SearchTickets(string? search, TicketStatus? status,
-     TicketPriority? priority, int page, int pageSize)
+     TicketPriority? priority, int page, int pageSize, int? requesterId = null)
     {
         IQueryable<Ticket> query = _db.Tickets.AsNoTracking()
             .Include(t => t.Requester)
@@ -173,6 +173,7 @@ public class HelpDeskStore
         if (status.HasValue) query = query.Where(t => t.Status == status.Value);
         if (priority.HasValue) query = query.Where(t => t.Priority == priority.Value);
 
+        if (requesterId.HasValue) query = query.Where(t => t.RequesterId == requesterId.Value);
         query = query.OrderByDescending(t => t.CreatedAt).ThenByDescending(t => t.Id);
         return PagedResult<Ticket>.From(query, page, pageSize);
     }

@@ -2,9 +2,11 @@
 using helpDesk.Models;
 using helpDesk.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace helpDesk.Controllers;
 
+[Authorize(Roles = nameof(UserRole.Admin))]
 public class UsersController : Controller
 {
     private readonly HelpDeskStore _store;

@@ -16,18 +16,25 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
+        var tickets = _store.Tickets;
+        if (User.IsStaff())
+        {
+            var me = User.UserId(); 
+            tickets = tickets.Where(t => t.RequesterId == me);
+        }
+
         var vm = new DashboardViewModel
         {
-            Open = _store.Tickets.Count(t => t.Status == TicketStatus.Open),
-            InProgress = _store.Tickets.Count(t => t.Status == TicketStatus.InProgress),
-            Resolved = _store.Tickets.Count(t => t.Status == TicketStatus.Done),
-            Closed = _store.Tickets.Count(t => t.Status == TicketStatus.Closed),
-            NeedsAttention = _store.Tickets
+            Open = tickets.Count(t => t.Status == TicketStatus.Open),
+            InProgress = tickets.Count(t => t.Status == TicketStatus.InProgress),
+            Resolved = tickets.Count(t => t.Status == TicketStatus.Done),
+            Closed = tickets.Count(t => t.Status == TicketStatus.Closed),
+            NeedsAttention = tickets
                 .Where(t => t.Priority == TicketPriority.High && t.Status != TicketStatus.Closed)
                 .OrderByDescending(t => t.CreatedAt)
                 .Take(8)
                 .ToList(),
-            Recent = _store.Tickets
+            Recent = tickets
                 .OrderByDescending(t => t.CreatedAt)
                 .Take(6)
                 .ToList()

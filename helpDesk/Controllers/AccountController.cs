@@ -55,4 +55,10 @@ public class AccountController : Controller
         await HttpContext.SignOutAsync();
         return RedirectToAction(nameof(SignIn));
     }
+
+    public IActionResult AccessDenied()
+    {
+        Response.StatusCode = 403;
+        return View();
+    }
 }

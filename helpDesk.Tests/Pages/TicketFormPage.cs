@@ -13,7 +13,7 @@ public class TicketFormPage : BasePage
     public Task OpenAsync() => Page.GotoAsync("/Tickets/Create");
 
     // rawCategory / rawPriority simulate a tampered request (values the dropdown doesn't offer)
-    public async Task CreateAsync(string subject, string requester, string description,
+    public async Task CreateAsync(string subject, string ? requester, string description,
         string category = "Software", string priority = "Medium",
         string? rawCategory = null, string? rawPriority = null)
     {
@@ -21,7 +21,8 @@ public class TicketFormPage : BasePage
         await SubjectInput.FillAsync(subject);
         await Page.GetByLabel("Category").SelectOptionAsync(new SelectOptionValue { Label = category });
         await Page.GetByLabel("Priority").SelectOptionAsync(new SelectOptionValue { Label = priority });
-        await Page.GetByLabel("Requested by").SelectOptionAsync(new SelectOptionValue { Label = requester });
+        if (requester != null)
+            await Page.GetByLabel("Requested by").SelectOptionAsync(new SelectOptionValue { Label = requester });
         if (!string.IsNullOrEmpty(description))
             await Page.GetByLabel("What is happening?").FillAsync(description);
 
