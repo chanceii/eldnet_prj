@@ -16,14 +16,20 @@ public abstract class BaseTest : PageTest
         IgnoreHTTPSErrors = true
     };
 
+    protected SignInPage SignIn = null!;
+
     [SetUp]
-    public void InitPages()
+    public async Task InitPages()
     {
         UsersList = new UsersPage(Page);
         UserForm = new UserFormPage(Page);
         TicketList = new TicketsPage(Page);
         TicketForm = new TicketFormPage(Page);
         TicketDetails = new TicketDetailsPage(Page);
+        SignIn = new SignInPage(Page);
+
+        await SignIn.SignInAsync("admin@helpdesk.test");
+        await Expect(Page).Not.ToHaveURLAsync(new Regex("/Account/SignIn"));
     }
 
     // Arrange helpers: create the data a test needs
