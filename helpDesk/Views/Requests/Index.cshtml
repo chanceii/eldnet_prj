@@ -1,5 +1,7 @@
 ﻿@model PagedResult<TicketRequest>
-@{ ViewData["Title"] = "Requests"; ViewData["Noun"] = "requests"; }
+@{
+    ViewData["Title"] = "Requests"; ViewData["Noun"] = "requests";
+}
 <h1>Requests</h1>
 <section class="ui-card">
     @if (!Model.Items.Any())
@@ -22,6 +24,6 @@
                 }
             </tbody>
         </table>
-    }
+    }   
     <partial name="_Pager" model="Model" />
 </section>

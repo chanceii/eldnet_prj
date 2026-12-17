@@ -1,5 +1,7 @@
 ﻿@model RequestForm
-@{ Layout = "_PublicLayout"; ViewData["Title"] = "Request help"; }
+@{
+    Layout = "_PublicLayout"; ViewData["Title"] = "Request help";
+}
 <h1>Request help</h1>
 <form asp-action="Index" method="post" class="ui-card flex flex-col gap-3 p-4">
     <label asp-for="Name"></label><input class="ui-input" asp-for="Name" />
