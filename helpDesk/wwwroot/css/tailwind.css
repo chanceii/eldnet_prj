@@ -1234,303 +1234,305 @@
     all: revert;
   }
 }
-.ui-btn {
-  display: inline-flex;
-  height: calc(var(--spacing) * 10);
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  gap: calc(var(--spacing) * 2);
-  border-radius: var(--radius-lg);
-  border-style: var(--tw-border-style);
-  border-width: 1px;
-  padding-inline: calc(var(--spacing) * 4);
-  font-size: var(--text-sm);
-  line-height: var(--tw-leading, var(--text-sm--line-height));
-  --tw-font-weight: var(--font-weight-semibold);
-  font-weight: var(--font-weight-semibold);
-  text-decoration-line: none;
-  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
-  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-  transition-duration: var(--tw-duration, var(--default-transition-duration));
-}
-.ui-btn:focus-visible {
-  outline-style: var(--tw-outline-style);
-  outline-width: 2px;
-  outline-offset: 2px;
-  outline-color: var(--color-brand-600);
-}
-.ui-btn-primary {
-  border-color: var(--color-brand-600);
-  background-color: var(--color-brand-600);
-  color: var(--color-white);
-  &:hover {
-    @media (hover: hover) {
-      border-color: var(--color-brand-700);
+@layer components {
+  .ui-btn {
+    display: inline-flex;
+    height: calc(var(--spacing) * 10);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+    border-radius: var(--radius-lg);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    padding-inline: calc(var(--spacing) * 4);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    text-decoration-line: none;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .ui-btn:focus-visible {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+    outline-offset: 2px;
+    outline-color: var(--color-brand-600);
+  }
+  .ui-btn-primary {
+    border-color: var(--color-brand-600);
+    background-color: var(--color-brand-600);
+    color: var(--color-white);
+    &:hover {
+      @media (hover: hover) {
+        border-color: var(--color-brand-700);
+      }
+    }
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-brand-700);
+      }
     }
   }
-  &:hover {
-    @media (hover: hover) {
-      background-color: var(--color-brand-700);
+  .ui-btn-secondary {
+    border-color: var(--color-slate-300);
+    background-color: var(--color-white);
+    color: var(--color-slate-700);
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-slate-50);
+      }
     }
   }
-}
-.ui-btn-secondary {
-  border-color: var(--color-slate-300);
-  background-color: var(--color-white);
-  color: var(--color-slate-700);
-  &:hover {
-    @media (hover: hover) {
-      background-color: var(--color-slate-50);
+  .ui-input {
+    height: calc(var(--spacing) * 10);
+    width: auto;
+    border-radius: var(--radius-lg);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-slate-300);
+    background-color: var(--color-white);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 0);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: var(--color-slate-800);
+    &::placeholder {
+      color: var(--color-slate-400);
     }
   }
-}
-.ui-input {
-  height: calc(var(--spacing) * 10);
-  width: auto;
-  border-radius: var(--radius-lg);
-  border-style: var(--tw-border-style);
-  border-width: 1px;
-  border-color: var(--color-slate-300);
-  background-color: var(--color-white);
-  padding-inline: calc(var(--spacing) * 3);
-  padding-block: calc(var(--spacing) * 0);
-  font-size: var(--text-sm);
-  line-height: var(--tw-leading, var(--text-sm--line-height));
-  color: var(--color-slate-800);
-  &::placeholder {
-    color: var(--color-slate-400);
+  .ui-input:focus {
+    border-color: var(--color-brand-600);
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+    outline-offset: 0px;
+    outline-color: var(--color-brand-600);
   }
-}
-.ui-input:focus {
-  border-color: var(--color-brand-600);
-  outline-style: var(--tw-outline-style);
-  outline-width: 2px;
-  outline-offset: 0px;
-  outline-color: var(--color-brand-600);
-}
-.ui-card {
-  border-radius: var(--radius-xl);
-  border-style: var(--tw-border-style);
-  border-width: 1px;
-  border-color: var(--color-slate-200);
-  background-color: var(--color-white);
-  --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-}
-.ui-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 1.5);
-  border-radius: calc(infinity * 1px);
-  padding-inline: calc(var(--spacing) * 2.5);
-  padding-block: calc(var(--spacing) * 0.5);
-  font-size: var(--text-xs);
-  line-height: var(--tw-leading, var(--text-xs--line-height));
-  --tw-font-weight: var(--font-weight-semibold);
-  font-weight: var(--font-weight-semibold);
-  border: 1px solid currentColor;
-  @supports (color: color-mix(in lab, red, red)) {
-    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  .ui-card {
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-slate-200);
+    background-color: var(--color-white);
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
-}
-.ui-badge::before {
-  content: "";
-  width: .375rem;
-  height: .375rem;
-  border-radius: 9999px;
-  background: currentColor;
-}
-.ui-badge.s-open {
-  background-color: color-mix(in srgb, #b45309 10%, transparent);
-  @supports (color: color-mix(in lab, red, red)) {
-    background-color: color-mix(in oklab, var(--color-st-open) 10%, transparent);
-  }
-  color: var(--color-st-open);
-}
-.ui-badge.s-inprogress {
-  background-color: color-mix(in srgb, #1d4ed8 10%, transparent);
-  @supports (color: color-mix(in lab, red, red)) {
-    background-color: color-mix(in oklab, var(--color-st-prog) 10%, transparent);
-  }
-  color: var(--color-st-prog);
-}
-.ui-badge.s-done {
-  background-color: color-mix(in srgb, #15803d 10%, transparent);
-  @supports (color: color-mix(in lab, red, red)) {
-    background-color: color-mix(in oklab, var(--color-st-done) 10%, transparent);
-  }
-  color: var(--color-st-done);
-}
-.ui-badge.s-closed {
-  background-color: color-mix(in srgb, #5d6b78 10%, transparent);
-  @supports (color: color-mix(in lab, red, red)) {
-    background-color: color-mix(in oklab, var(--color-st-closed) 10%, transparent);
-  }
-  color: var(--color-st-closed);
-}
-.ui-badge.p-high {
-  background-color: color-mix(in srgb, #b91c1c 10%, transparent);
-  @supports (color: color-mix(in lab, red, red)) {
-    background-color: color-mix(in oklab, var(--color-pr-high) 10%, transparent);
-  }
-  color: var(--color-pr-high);
-}
-.ui-badge.p-medium {
-  background-color: color-mix(in srgb, #b45309 10%, transparent);
-  @supports (color: color-mix(in lab, red, red)) {
-    background-color: color-mix(in oklab, var(--color-pr-med) 10%, transparent);
-  }
-  color: var(--color-pr-med);
-}
-.ui-badge.p-low {
-  background-color: color-mix(in srgb, #5d6b78 10%, transparent);
-  @supports (color: color-mix(in lab, red, red)) {
-    background-color: color-mix(in oklab, var(--color-pr-low) 10%, transparent);
-  }
-  color: var(--color-pr-low);
-}
-.ui-table {
-  width: 100%;
-  overflow: visible;
-  border-radius: 0;
-  border-style: var(--tw-border-style);
-  border-width: 0px;
-  background-color: transparent;
-  font-size: var(--text-sm);
-  line-height: var(--tw-leading, var(--text-sm--line-height));
-  border-collapse: collapse;
-}
-.ui-table thead th {
-  position: sticky;
-  top: calc(var(--spacing) * 0);
-  z-index: 10;
-  border-bottom-style: var(--tw-border-style);
-  border-bottom-width: 1px;
-  border-color: var(--color-slate-200);
-  background-color: var(--color-slate-50);
-  padding-inline: calc(var(--spacing) * 4);
-  padding-block: calc(var(--spacing) * 3);
-  text-align: left;
-  font-size: var(--text-xs);
-  line-height: var(--tw-leading, var(--text-xs--line-height));
-  --tw-font-weight: var(--font-weight-semibold);
-  font-weight: var(--font-weight-semibold);
-  --tw-tracking: var(--tracking-wide);
-  letter-spacing: var(--tracking-wide);
-  color: var(--color-slate-500);
-  text-transform: uppercase;
-}
-.ui-table tbody td {
-  border-bottom-style: var(--tw-border-style);
-  border-bottom-width: 1px;
-  border-color: var(--color-slate-100);
-  padding-inline: calc(var(--spacing) * 4);
-  padding-block: calc(var(--spacing) * 3);
-  vertical-align: middle;
-  color: var(--color-slate-700);
-}
-.ui-table tbody tr:hover td {
-  background-color: var(--color-slate-50);
-}
-.ui-table tbody tr:last-child td {
-  border-bottom-style: var(--tw-border-style);
-  border-bottom-width: 0px;
-}
-.ui-tab {
-  display: inline-flex;
-  align-items: center;
-  border-radius: var(--radius-lg);
-  padding-inline: calc(var(--spacing) * 3);
-  padding-block: calc(var(--spacing) * 1.5);
-  font-size: var(--text-sm);
-  line-height: var(--tw-leading, var(--text-sm--line-height));
-  --tw-font-weight: var(--font-weight-medium);
-  font-weight: var(--font-weight-medium);
-  white-space: nowrap;
-  color: var(--color-slate-600);
-  text-decoration-line: none;
-  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
-  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-  transition-duration: var(--tw-duration, var(--default-transition-duration));
-  &:hover {
-    @media (hover: hover) {
-      background-color: var(--color-slate-100);
+  .ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    border-radius: calc(infinity * 1px);
+    padding-inline: calc(var(--spacing) * 2.5);
+    padding-block: calc(var(--spacing) * 0.5);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    border: 1px solid currentColor;
+    @supports (color: color-mix(in lab, red, red)) {
+      border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
     }
   }
-  &:hover {
-    @media (hover: hover) {
-      color: var(--color-slate-900);
+  .ui-badge::before {
+    content: "";
+    width: .375rem;
+    height: .375rem;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+  .ui-badge.s-open {
+    background-color: color-mix(in srgb, #b45309 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-st-open) 10%, transparent);
+    }
+    color: var(--color-st-open);
+  }
+  .ui-badge.s-inprogress {
+    background-color: color-mix(in srgb, #1d4ed8 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-st-prog) 10%, transparent);
+    }
+    color: var(--color-st-prog);
+  }
+  .ui-badge.s-done {
+    background-color: color-mix(in srgb, #15803d 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-st-done) 10%, transparent);
+    }
+    color: var(--color-st-done);
+  }
+  .ui-badge.s-closed {
+    background-color: color-mix(in srgb, #5d6b78 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-st-closed) 10%, transparent);
+    }
+    color: var(--color-st-closed);
+  }
+  .ui-badge.p-high {
+    background-color: color-mix(in srgb, #b91c1c 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-pr-high) 10%, transparent);
+    }
+    color: var(--color-pr-high);
+  }
+  .ui-badge.p-medium {
+    background-color: color-mix(in srgb, #b45309 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-pr-med) 10%, transparent);
+    }
+    color: var(--color-pr-med);
+  }
+  .ui-badge.p-low {
+    background-color: color-mix(in srgb, #5d6b78 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-pr-low) 10%, transparent);
+    }
+    color: var(--color-pr-low);
+  }
+  .ui-table {
+    width: 100%;
+    overflow: visible;
+    border-radius: 0;
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+    background-color: transparent;
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    border-collapse: collapse;
+  }
+  .ui-table thead th {
+    position: sticky;
+    top: calc(var(--spacing) * 0);
+    z-index: 10;
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+    border-color: var(--color-slate-200);
+    background-color: var(--color-slate-50);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    text-align: left;
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-slate-500);
+    text-transform: uppercase;
+  }
+  .ui-table tbody td {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+    border-color: var(--color-slate-100);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    vertical-align: middle;
+    color: var(--color-slate-700);
+  }
+  .ui-table tbody tr:hover td {
+    background-color: var(--color-slate-50);
+  }
+  .ui-table tbody tr:last-child td {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 0px;
+  }
+  .ui-tab {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-lg);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 1.5);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    color: var(--color-slate-600);
+    text-decoration-line: none;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-slate-100);
+      }
+    }
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-slate-900);
+      }
     }
   }
-}
-.ui-page {
-  display: inline-flex;
-  height: calc(var(--spacing) * 9);
-  min-width: calc(var(--spacing) * 9);
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-lg);
-  border-style: var(--tw-border-style);
-  border-width: 1px;
-  border-color: var(--color-slate-200);
-  background-color: var(--color-white);
-  padding-inline: calc(var(--spacing) * 3);
-  font-size: var(--text-sm);
-  line-height: var(--tw-leading, var(--text-sm--line-height));
-  --tw-font-weight: var(--font-weight-medium);
-  font-weight: var(--font-weight-medium);
-  white-space: nowrap;
-  color: var(--color-slate-700);
-  text-decoration-line: none;
-  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
-  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-  transition-duration: var(--tw-duration, var(--default-transition-duration));
-}
-a.ui-page:hover {
-  border-color: var(--color-slate-300);
-  background-color: var(--color-slate-50);
-}
-.ui-page-on {
-  border-color: var(--color-brand-600);
-  background-color: var(--color-brand-600);
-  color: var(--color-white);
-}
-.ui-page-off {
-  pointer-events: none;
-  opacity: 40%;
-}
-.ui-textarea {
-  width: 100%;
-  border-radius: var(--radius-lg);
-  border-style: var(--tw-border-style);
-  border-width: 1px;
-  border-color: var(--color-slate-300);
-  background-color: var(--color-white);
-  padding-inline: calc(var(--spacing) * 3);
-  padding-block: calc(var(--spacing) * 2);
-  font-size: var(--text-sm);
-  line-height: var(--tw-leading, var(--text-sm--line-height));
-  color: var(--color-slate-800);
-  min-height: 6rem;
-  font-family: inherit;
-}
-.ui-switch {
-  appearance: none;
-  width: 2.75rem;
-  height: 1.5rem;
-  margin: 0;
-  border-radius: 9999px;
-  cursor: pointer;
-  background: radial-gradient(circle closest-side, #fff 70%, transparent 75%) left center / 1.5rem 100% no-repeat #cbd5e1;
-}
-.ui-switch:checked {
-  background-position: right center;
-  background-color: var(--color-brand-600);
-}
-.ui-switch:focus-visible {
-  outline: 2px solid var(--color-brand-600);
-  outline-offset: 2px;
+  .ui-page {
+    display: inline-flex;
+    height: calc(var(--spacing) * 9);
+    min-width: calc(var(--spacing) * 9);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-slate-200);
+    background-color: var(--color-white);
+    padding-inline: calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    color: var(--color-slate-700);
+    text-decoration-line: none;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  a.ui-page:hover {
+    border-color: var(--color-slate-300);
+    background-color: var(--color-slate-50);
+  }
+  .ui-page-on {
+    border-color: var(--color-brand-600);
+    background-color: var(--color-brand-600);
+    color: var(--color-white);
+  }
+  .ui-page-off {
+    pointer-events: none;
+    opacity: 40%;
+  }
+  .ui-textarea {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-slate-300);
+    background-color: var(--color-white);
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: var(--color-slate-800);
+    min-height: 6rem;
+    font-family: inherit;
+  }
+  .ui-switch {
+    appearance: none;
+    width: 2.75rem;
+    height: 1.5rem;
+    margin: 0;
+    border-radius: 9999px;
+    cursor: pointer;
+    background: radial-gradient(circle closest-side, #fff 70%, transparent 75%) left center / 1.5rem 100% no-repeat #cbd5e1;
+  }
+  .ui-switch:checked {
+    background-position: right center;
+    background-color: var(--color-brand-600);
+  }
+  .ui-switch:focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
 }
 @property --tw-translate-x {
   syntax: "*";
