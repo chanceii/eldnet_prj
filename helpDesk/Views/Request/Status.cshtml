@@ -1,0 +1,28 @@
+﻿@model TicketRequest
+@{
+    Layout = "_PublicLayout"; ViewData["Title"] = "Check status";
+}
+<h1>Check status</h1>
+<form asp-action="Status" method="post" class="ui-card flex flex-col gap-3 p-4">
+    <label for="code">Request code</label><input class="ui-input" id="code" name="code" required />
+    <label for="email">Email</label><input class="ui-input" id="email" name="email" type="email" required />
+    <button type="submit" class="ui-btn ui-btn-primary">Check</button>
+</form>
+@if (ViewBag.Error is string error)
+{
+    <p class="err" role="alert">@error</p>
+}
+@if (Model != null)
+{
+    <p data-testid="request-status">@Model.Status</p>
+    if (Model.Ticket != null)
+    {
+
+        <p>@Codes.ForTicket(Model.Ticket.Id): @Model.Ticket.Status.GetDisplayName()</p>
+    }
+    if (Model.RejectReason != null)
+    {
+
+        <p>Reason: @Model.RejectReason</p>
+    }
+}

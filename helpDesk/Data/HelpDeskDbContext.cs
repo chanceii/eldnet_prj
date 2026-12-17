@@ -11,7 +11,7 @@ public class HelpDeskDbContext : DbContext
     public DbSet<Ticket> Tickets => Set<Ticket>();
     public DbSet<TicketComment> Comments => Set<TicketComment>();
     public DbSet<StatusChange> StatusChanges => Set<StatusChange>();
-
+    public DbSet<TicketRequest> Requests => Set<TicketRequest>();
     protected override void OnModelCreating(ModelBuilder b)
     {
         b.Entity<AppUser>(e =>

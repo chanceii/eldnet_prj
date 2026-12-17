@@ -4,7 +4,9 @@
     string NavClass(bool active) =>
         "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors " +
         (active ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900");
+    
 }
+@inject helpDesk.Data.RequestStore Requests;
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,6 +44,14 @@
                             Tickets
                         </a>
                     </li>
+                    @if (!User.IsStaff())
+                    {
+                        <li>
+                            <a asp-controller="Requests" asp-action="Index" class="@NavClass(Is("Requests"))">
+                                Requests <span class="ui-badge ml-auto" data-testid="pending-count">@Requests.PendingCount()</span>
+                            </a>
+                        </li>
+                    }
                     @if(User.IsAdmin())
                         {
                         <li>

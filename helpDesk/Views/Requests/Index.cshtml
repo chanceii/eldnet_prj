@@ -1,0 +1,27 @@
+﻿@model PagedResult<TicketRequest>
+@{ ViewData["Title"] = "Requests"; ViewData["Noun"] = "requests"; }
+<h1>Requests</h1>
+<section class="ui-card">
+    @if (!Model.Items.Any())
+    {
+        <partial name="_EmptyState" model='new EmptyState("No requests yet", "Public requests show up here.")' />
+    }
+    else
+    {
+        <table class="ui-table">
+            <thead><tr><th>Code</th><th>Subject</th><th>From</th><th>Status</th></tr></thead>
+            <tbody>
+                @foreach (var r in Model.Items)
+                {
+                    <tr>
+                        <td>@Codes.ForRequest(r.Id)</td>
+                        <td><a asp-action="Review" asp-route-id="@r.Id">@r.Subject</a></td>
+                        <td>@r.Name</td>
+                        <td>@r.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    <partial name="_Pager" model="Model" />
+</section>
