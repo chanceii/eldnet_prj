@@ -12,7 +12,6 @@
     <header class="flex flex-wrap items-end justify-between gap-3">
         <div>
             <h1 class="m-0 text-2xl font-semibold tracking-tight text-slate-900">Users</h1>
-            <p class="m-0 mt-1 text-sm text-slate-500">Employees who can request help, and the technicians who resolve tickets.</p>
         </div>
         <a asp-action="Create" class="ui-btn ui-btn-primary" data-testid="add-user">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
@@ -47,7 +46,10 @@
                         @foreach (var u in Model.Items)
                         {
                             <tr>
-                                <td class="font-medium text-slate-900">@u.FullName</td>
+                                <td class="font-medium text-slate-900">
+                                    @u.FullName
+                                    <span class="block font-mono text-xs font-normal text-slate-400">@Codes.ForUser(u.Id)</span>
+                                </td>
                                 <td>@u.Email</td>
                                 <td>@u.Department</td>
                                 <td>@u.Role</td>

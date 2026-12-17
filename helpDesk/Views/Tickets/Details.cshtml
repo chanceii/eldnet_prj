@@ -1,9 +1,9 @@
 ﻿@model Ticket
 @{
-    ViewData["Title"] = $"#{Model.Id} {Model.Subject}";
+    ViewData["Title"] = $"{Codes.ForTicket(Model.Id)} {Model.Subject}";
     var technicians = (List<AppUser>)ViewBag.Technicians;
 }
-<h2>#@Model.Id @Model.Subject</h2>
+<h2>@Codes.ForTicket(Model.Id) @Model.Subject</h2>
 <p class="sub">
     <span class="tag s-@Model.Status.ToString().ToLower()">@Model.Status.GetDisplayName()</span>
     <span class="tag p-@Model.Priority.ToString().ToLower()">@Model.Priority.GetDisplayName()</span>

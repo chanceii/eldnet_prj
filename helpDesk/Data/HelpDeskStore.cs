@@ -1,4 +1,4 @@
-﻿using helpDesk.Models;
+﻿    using helpDesk.Models;
 using helpDesk.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
@@ -162,10 +162,13 @@ public class HelpDeskStore
         if (!string.IsNullOrWhiteSpace(search))
         {
             var term = search.Trim();
-            query = query.Where(t =>
-                t.Subject.Contains(term) ||
-                t.Description.Contains(term) ||
-                (t.Requester != null && t.Requester.FullName.Contains(term)));
+            if (Codes.TryParseTicket(term, out var codeId))
+                query = query.Where(t => t.Id == codeId);
+            else
+                query = query.Where(t =>
+                    t.Subject.Contains(term) ||
+                    t.Description.Contains(term) ||
+                    (t.Requester != null && t.Requester.FullName.Contains(term)));
         }
         if (status.HasValue) query = query.Where(t => t.Status == status.Value);
         if (priority.HasValue) query = query.Where(t => t.Priority == priority.Value);

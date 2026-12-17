@@ -15,7 +15,7 @@ public class AppUser
     [Required, StringLength(100)]
     public string Department { get; set; } = string.Empty;
 
-    public UserRole Role { get; set; } = UserRole.Employee;
+    public UserRole Role { get; set; } = UserRole.Staff;
 
     public List<Ticket> RequestedTickets { get; set; } = new();
     public List<Ticket> AssignedTickets { get; set; } = new();

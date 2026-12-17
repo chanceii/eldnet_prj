@@ -50,11 +50,17 @@ public enum TicketCategory
 
 public enum UserRole
 {
-    [Display(Name = "Employee")]
-    Employee = 0,
+    [Display(Name = "Staff")]
+    Staff = 0,
 
     [Display(Name = "Technician")]
-    Technician = 1
+    Technician = 1,
+
+    [Display(Name = "Admin")]
+    Admin = 2,
+
+    [Display(Name = "Guest")]
+    Guest = 3
 }
 
 public static class EnumExtensions

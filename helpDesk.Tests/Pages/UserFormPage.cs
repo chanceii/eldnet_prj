@@ -10,7 +10,7 @@ public class UserFormPage : BasePage
     public ILocator ActiveControl => Page.GetByLabel("Active");
     public async Task CreateAsync
         (string name, string email, 
-        string department, string role = "Employee", bool active = true)
+        string department, string role = "Staff", bool active = true)
     {
         await OpenAsync();
         await Page.GetByLabel("Full name").FillAsync(name);
