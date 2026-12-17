@@ -10,6 +10,6 @@ public class SignInPage : BasePage
     {
         await Page.GotoAsync("/Account/SignIn");
         await Page.GetByLabel("Email").FillAsync(email);
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Sign in" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Log in" }).ClickAsync();
     }
 }
