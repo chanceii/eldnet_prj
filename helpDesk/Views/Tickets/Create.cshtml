@@ -2,39 +2,42 @@
 @{
     ViewData["Title"] = "New ticket";
 }
-<h2>New ticket</h2>
-<p class="sub">Describe the problem so a technician can start right away.</p>
-
-<form asp-action="Create" method="post" class="panel">
-    <div class="grid">
-        <div class="field full">
+<div class="ui-clean mx-auto flex max-w-2xl flex-col gap-4">
+    <header>
+        <h1 class="m-0 text-2xl font-semibold text-slate-900">New ticket</h1>
+        <p class="m-0 mt-1 text-slate-500">Describe the problem so a technician can start right away.</p>
+    </header>
+    <form asp-action="Create" method="post" class="ui-card m-0 grid gap-4 p-5 sm:grid-cols-2" data-testid="ticket-form">
+        <div class="flex flex-col gap-1 sm:col-span-2">
             <label asp-for="Subject">Subject</label>
-            <input asp-for="Subject" placeholder="Short summary of the issue" />
-            <span asp-validation-for="Subject" class="err"></span>
+            <input class="ui-input" asp-for="Subject" placeholder="Short summary of the issue" />
+            <span asp-validation-for="Subject" class="text-xs text-pr-high"></span>
         </div>
-        <div class="field">
+        <div class="flex flex-col gap-1">
             <label asp-for="Category">Category</label>
-            <select asp-for="Category" asp-items="Html.GetEnumSelectList<TicketCategory>()"></select>
+            <select class="ui-input" asp-for="Category" asp-items="Html.GetEnumSelectList<TicketCategory>()"></select>
+            <span asp-validation-for="Category" class="text-xs text-pr-high"></span>
         </div>
-        <div class="field">
+        <div class="flex flex-col gap-1">
             <label asp-for="Priority">Priority</label>
-            <select asp-for="Priority" asp-items="Html.GetEnumSelectList<TicketPriority>()"></select>
+            <select class="ui-input" asp-for="Priority" asp-items="Html.GetEnumSelectList<TicketPriority>()"></select>
+            <span asp-validation-for="Priority" class="text-xs text-pr-high"></span>
         </div>
-
         @if (!User.IsStaff())
-            {
-                <div class="field">
-                    <label asp-for="RequesterId">Requested by</label>
-                    <select asp-for="RequesterId" asp-items="(SelectList)ViewBag.Requesters"></select>
-                </div>
-            }
-
-        <div class="field full">
+        {
+            <div class="flex flex-col gap-1 sm:col-span-2">
+                <label asp-for="RequesterId">Requested by</label>
+                <select class="ui-input" asp-for="RequesterId" asp-items="(SelectList)ViewBag.Requesters"></select>
+            </div>
+        }
+        <div class="flex flex-col gap-1 sm:col-span-2">
             <label asp-for="Description">What is happening?</label>
-            <textarea asp-for="Description" placeholder="What you were doing, what you expected, and any error message you saw"></textarea>
-            <span asp-validation-for="Description" class="err"></span>
+            <textarea class="ui-textarea" asp-for="Description" placeholder="What you were doing, what you expected, and any error message you saw"></textarea>
+            <span asp-validation-for="Description" class="text-xs text-pr-high"></span>
         </div>
-    </div>
-    <button type="submit">Submit ticket</button>
-    <a class="btn ghost" asp-action="Index">Cancel</a>
-</form>
+        <div class="flex gap-2 sm:col-span-2">
+            <button type="submit" class="ui-btn ui-btn-primary">Submit ticket</button>
+            <a class="ui-btn ui-btn-secondary" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

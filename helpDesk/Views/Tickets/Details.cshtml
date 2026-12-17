@@ -5,135 +5,131 @@
     var canWork = User.CanWork(Model);
     var canComment = canWork || User.IsStaff();
 }
-<h2>@Codes.ForTicket(Model.Id) @Model.Subject</h2>
-<p class="sub">
-    <span class="tag s-@Model.Status.ToString().ToLower()">@Model.Status.GetDisplayName()</span>
-    <span class="tag p-@Model.Priority.ToString().ToLower()">@Model.Priority.GetDisplayName()</span>
-</p>
-@if (TempData["Error"] is string error)
-{
-    <p class="err" id="form-error" role="alert">@error</p>
-}
-<div class="cols">
-    <div>
-        <div class="panel">
-            <h3>Issue</h3>
-            <p>@Model.Description</p>
+<div class="ui-clean flex flex-col gap-4">
+    <header>
+        <h1 class="m-0 text-2xl font-semibold text-slate-900">@Codes.ForTicket(Model.Id) @Model.Subject</h1>
+        <div class="mt-2 flex gap-2">
+            <partial name="_StatusBadge" model="Model.Status" />
+            <partial name="_PriorityBadge" model="Model.Priority" />
+        </div>
+    </header>
+    @if (TempData["Error"] is string error)
+    {
+        <p class="m-0 rounded-lg border border-pr-high bg-white p-3 text-pr-high" id="form-error" role="alert">@error</p>
+    }
+    <div class="grid items-start gap-4 lg:grid-cols-3">
+        <div class="flex flex-col gap-4 lg:col-span-2">
+            <section class="ui-card p-4">
+                <h2 class="m-0 text-base font-semibold">Issue</h2>
+                <p class="m-0 mt-2 whitespace-pre-line">@Model.Description</p>
+            </section>
+
+            <section class="ui-card flex flex-col gap-3 p-4" data-testid="resolution-card">
+                <h2 class="m-0 text-base font-semibold">Resolution record</h2>
+                @if (!Model.Comments.Any())
+                {
+                    <p class="m-0 text-slate-500">No steps recorded yet.</p>
+                }
+                else
+                {
+                    <ul class="log m-0 flex list-none flex-col gap-3 border-0 border-l-2 border-solid border-brand-100 p-0 pl-4">
+                        @foreach (var c in Model.Comments.OrderBy(c => c.CreatedAt))
+                        {
+                            <li>
+                                <small class="block text-slate-500">@c.Author?.FullName, @c.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</small>
+                                @c.Text
+                            </li>
+                        }
+                    </ul>
+                }
+                @if (canComment)
+                {
+                    <form asp-action="AddComment" asp-route-id="@Model.Id" method="post" class="m-0 flex flex-col items-start gap-2">
+                        <label for="text" class="font-medium">Add troubleshooting step or comment</label>
+                        <textarea class="ui-textarea" id="text" name="text" placeholder="What did you try, and what happened?"></textarea>
+                        <button type="submit" class="ui-btn ui-btn-secondary">Add step</button>
+                    </form>
+                }
+                @if (canWork)
+                {
+                    <form asp-action="SaveResolution" asp-route-id="@Model.Id" method="post" class="m-0 flex flex-col items-start gap-2">
+                        <label for="resolution" class="font-medium">Final resolution (when solved)</label>
+                        <textarea class="ui-textarea" id="resolution" name="resolution" placeholder="What fixed the problem?">@Model.Resolution</textarea>
+                        <button type="submit" class="ui-btn ui-btn-primary">Save resolution</button>
+                    </form>
+                }
+                else if (!string.IsNullOrWhiteSpace(Model.Resolution))
+                {
+                    <p class="m-0"><strong>Resolution:</strong> @Model.Resolution</p>
+                }
+            </section>
         </div>
 
-        <div class="panel">
-            <h3>Resolution record</h3>
-
-            @if (!Model.Comments.Any())
-            {
-                <p class="sub">No steps recorded yet. Add the first troubleshooting step below.</p>
-            }
-            else
-            {
-                <ul class="log">
-                    @foreach (var c in Model.Comments.OrderBy(c => c.CreatedAt))
+        <div class="flex flex-col gap-4">
+            <section class="ui-card p-4">
+                <h2 class="m-0 text-base font-semibold">Details</h2>
+                <dl class="m-0 mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+                    <dt class="text-slate-500">Requested by</dt>
+                    <dd class="m-0">@Model.Requester?.FullName</dd>
+                    <dt class="text-slate-500">Assigned to</dt>
+                    <dd class="m-0">@(Model.Technician?.FullName ?? "Unassigned")</dd>
+                    <dt class="text-slate-500">Category</dt>
+                    <dd class="m-0">@Model.Category.GetDisplayName()</dd>
+                    <dt class="text-slate-500">Created</dt>
+                    <dd class="m-0">@Model.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</dd>
+                    @if (Model.ResolvedAt.HasValue)
                     {
-                        <li>
-                            <small>@c.Author?.FullName, @c.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</small>
-                            @c.Text
-                        </li>
+                        <dt class="text-slate-500">Resolved</dt>
+                        <dd class="m-0">@Model.ResolvedAt.Value.ToLocalTime().ToString("MMM d, h:mm tt")</dd>
                     }
-                </ul>
-            }
+                </dl>
+            </section>
 
-            <form asp-action="AddComment" asp-route-id="@Model.Id" method="post">
-                <div class="field">
-                    <label for="text">Add troubleshooting step or comment</label>
-                    <textarea id="text" name="text" placeholder="What did you try, and what happened?"></textarea>
-                </div>
-                <button type="submit">Add step</button>
-            </form>
-            
-            @if(canWork){
-            <hr />
-
-            <form asp-action="SaveResolution" asp-route-id="@Model.Id" method="post">
-                <div class="field">
-                    <label for="resolution">Final resolution (when solved)</label>
-                    <textarea id="resolution" name="resolution" placeholder="What fixed the problem?">@Model.Resolution</textarea>
-                </div>
-                <button type="submit">Save resolution</button>
-            </form>
-            }else if (!string.IsNullOrWhiteSpace(Model.Resolution))
+            @if (canWork)
             {
-                <p><strong>Resolution:</strong>@Model.Resolution</p>
-            }
-        </div>
-    </div>
-
-    <div>
-        <div class="panel">
-            <h3>Details</h3>
-            <dl>
-                <dt>Requested by</dt>
-                <dd>@Model.Requester?.FullName</dd>
-                <dt>Category</dt>
-                <dd>@Model.Category.GetDisplayName()</dd>
-                <dt>Created</dt>
-                <dt>Assigned to</dt><dd>@(Model.Technician?.FullName ?? "Unassigned")</dd>
-                <dd>@Model.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</dd>
-                @if (Model.ResolvedAt.HasValue)
-                {
-                    <dt>Resolved</dt>
-                    <dd>@Model.ResolvedAt.Value.ToLocalTime().ToString("MMM d, h:mm tt")</dd>
-                }
-            </dl>
-        </div>
-
-    <div class="panel">
-        <h3>Status history</h3>
-        @if (!Model.History.Any())
-        {
-            <p class="sub">No status changes yet.</p>
-        }
-        else
-        {
-            <ul class="history">
-                @foreach (var h in Model.History)
-                {
-                    <li>
-                        <small>@h.ChangedAt.ToLocalTime().ToString("MMM d, h:mm tt")</small>
-                        @h.From.GetDisplayName() → @h.To.GetDisplayName()
-                    </li>
-                }
-            </ul>
-        }
-    </div>
-        
-        @if(canWork){
-
-            <form asp-action="Update" asp-route-id="@Model.Id" method="post" class="panel">
-                <h3>Manage ticket</h3>
-                @if (User.IsAdmin())
+                <form asp-action="Update" asp-route-id="@Model.Id" method="post" class="ui-card m-0 flex flex-col gap-2 p-4">
+                    <h2 class="m-0 text-base font-semibold">Manage ticket</h2>
+                    @if (User.IsAdmin())
                     {
-                        <div class="field">
-                            <label for="technicianId">Assigned technician</label>
-                            <select id="technicianId" name="technicianId">
-                                <option value="">Unassigned</option>
-                                @foreach (var t in technicians)
-                                {
-                                    <option value="@t.Id" selected="@(Model.TechnicianId == t.Id)">@(t.FullName + (t.IsActive ? "" : " (inactive)"))</option>
-                                }
-                            </select>
-                         </div>
-                }
-                <div class="field">
+                        <label for="technicianId">Assigned technician</label>
+                        <select class="ui-input" id="technicianId" name="technicianId">
+                            <option value="">Unassigned</option>
+                            @foreach (var t in technicians)
+                            {
+                                <option value="@t.Id" selected="@(Model.TechnicianId == t.Id)">@(t.FullName + (t.IsActive ? "" : " (inactive)"))</option>
+                            }
+                        </select>
+                    }
                     <label for="status">Status</label>
-                    <select id="status" name="status">
+                    <select class="ui-input" id="status" name="status">
                         @foreach (var s in Enum.GetValues<TicketStatus>())
                         {
                             <option value="@s" selected="@(Model.Status == s)">@s.GetDisplayName()</option>
                         }
                     </select>
-                </div>
-                <button type="submit">Update ticket</button>
-            </form>
-        }
+                    <button type="submit" class="ui-btn ui-btn-primary">Update ticket</button>
+                </form>
+            }
 
+            <section class="ui-card p-4">
+                <h2 class="m-0 text-base font-semibold">Status history</h2>
+                @if (!Model.History.Any())
+                {
+                    <p class="m-0 mt-2 text-slate-500">No status changes yet.</p>
+                }
+                else
+                {
+                    <ul class="history m-0 mt-3 flex list-none flex-col gap-3 border-0 border-l-2 border-solid border-slate-200 p-0 pl-4">
+                        @foreach (var h in Model.History.OrderBy(h => h.ChangedAt))
+                        {
+                            <li>
+                                <small class="block text-slate-500">@h.ChangedAt.ToLocalTime().ToString("MMM d, h:mm tt")</small>
+                                @h.From.GetDisplayName() → @h.To.GetDisplayName()
+                            </li>
+                        }
+                    </ul>
+                }
+            </section>
+        </div>
     </div>
 </div>

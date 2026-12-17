@@ -16,7 +16,7 @@
         {
             <p class="text-red-700" role="alert" data-testid="signin-error">@error</p>
         }
-        <form asp-action="SignIn" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post" class="flex flex-col gap-3">
+        <form asp-action="LOG IN" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post" class="flex flex-col gap-3">
             <label for="email">Email</label>
             <input class="ui-input" id="email" name="email" type="email" required autofocus />
             <button type="submit" class="ui-btn ui-btn-primary">Sign in</button>

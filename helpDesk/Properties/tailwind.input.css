@@ -30,8 +30,10 @@
 }
 @layer neutralize {
     body, #nav-toggle, #app-sidebar, #app-sidebar *:not(svg, svg *),
-    #app-topbar, #app-topbar *:not(svg, svg *), #app-overlay, #app-main {
+    #app-topbar, #app-topbar *:not(svg, svg *), #app-overlay, #app-main,
+    #app-main .ui-clean, #app-main .ui-clean *:not(svg, svg *) {
         all: revert;
+        box-sizing: border-box;
     }
 
         /* the old site.css styles every <nav> as a dark sidebar */
@@ -149,3 +151,8 @@
         @apply pointer-events-none opacity-40;
     }
 
+.ui-textarea {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800;
+    min-height: 6rem;
+    font-family: inherit;
+}

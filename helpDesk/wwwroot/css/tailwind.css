@@ -20,6 +20,7 @@
     --spacing: 0.25rem;
     --container-sm: 24rem;
     --container-lg: 32rem;
+    --container-2xl: 42rem;
     --text-xs: 0.75rem;
     --text-xs--line-height: calc(1 / 0.75);
     --text-sm: 0.875rem;
@@ -48,6 +49,7 @@
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --color-brand-50: #eaf6f7;
+    --color-brand-100: #cdeaec;
     --color-brand-600: #0e7c86;
     --color-brand-700: #0b646c;
     --color-st-open: #b45309;
@@ -124,6 +126,9 @@
   }
   .mt-1 {
     margin-top: calc(var(--spacing) * 1);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
   }
   .mt-3 {
     margin-top: calc(var(--spacing) * 3);
@@ -239,6 +244,9 @@
   .w-full {
     width: 100%;
   }
+  .max-w-2xl {
+    max-width: var(--container-2xl);
+  }
   .max-w-\[28rem\] {
     max-width: 28rem;
   }
@@ -266,6 +274,9 @@
   }
   .list-none {
     list-style-type: none;
+  }
+  .grid-cols-\[auto_1fr\] {
+    grid-template-columns: auto 1fr;
   }
   .flex-col {
     flex-direction: column;
@@ -309,11 +320,17 @@
   .gap-5 {
     gap: calc(var(--spacing) * 5);
   }
+  .gap-x-4 {
+    column-gap: calc(var(--spacing) * 4);
+  }
   .gap-x-6 {
     column-gap: calc(var(--spacing) * 6);
   }
   .gap-y-1 {
     row-gap: calc(var(--spacing) * 1);
+  }
+  .gap-y-2 {
+    row-gap: calc(var(--spacing) * 2);
   }
   .divide-y {
     :where(& > :not(:last-child)) {
@@ -352,6 +369,14 @@
   .rounded-lg {
     border-radius: var(--radius-lg);
   }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-0 {
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+  }
   .border-t {
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
@@ -363,6 +388,20 @@
   .border-b {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
+  }
+  .border-l-2 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 2px;
+  }
+  .border-solid {
+    --tw-border-style: solid;
+    border-style: solid;
+  }
+  .border-brand-100 {
+    border-color: var(--color-brand-100);
+  }
+  .border-pr-high {
+    border-color: var(--color-pr-high);
   }
   .border-slate-100 {
     border-color: var(--color-slate-100);
@@ -466,6 +505,9 @@
   .py-12 {
     padding-block: calc(var(--spacing) * 12);
   }
+  .pl-4 {
+    padding-left: calc(var(--spacing) * 4);
+  }
   .text-center {
     text-align: center;
   }
@@ -533,11 +575,17 @@
   .whitespace-nowrap {
     white-space: nowrap;
   }
+  .whitespace-pre-line {
+    white-space: pre-line;
+  }
   .text-brand-600 {
     color: var(--color-brand-600);
   }
   .text-brand-700 {
     color: var(--color-brand-700);
+  }
+  .text-pr-high {
+    color: var(--color-pr-high);
   }
   .text-red-700 {
     color: var(--color-red-700);
@@ -687,6 +735,11 @@
       order: 2;
     }
   }
+  .sm\:col-span-2 {
+    @media (width >= 40rem) {
+      grid-column: span 2 / span 2;
+    }
+  }
   .sm\:block {
     @media (width >= 40rem) {
       display: block;
@@ -772,6 +825,11 @@
   .lg\:col-span-3 {
     @media (width >= 64rem) {
       grid-column: span 3 / span 3;
+    }
+  }
+  .lg\:grid-cols-3 {
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   .lg\:grid-cols-5 {
@@ -1155,8 +1213,9 @@
   }
 }
 @layer neutralize {
-  body, #nav-toggle, #app-sidebar, #app-sidebar *:not(svg, svg *), #app-topbar, #app-topbar *:not(svg, svg *), #app-overlay, #app-main {
+  body, #nav-toggle, #app-sidebar, #app-sidebar *:not(svg, svg *), #app-topbar, #app-topbar *:not(svg, svg *), #app-overlay, #app-main, #app-main .ui-clean, #app-main .ui-clean *:not(svg, svg *) {
     all: revert;
+    box-sizing: border-box;
   }
   #app-main nav, #app-main nav * {
     all: revert;
@@ -1427,6 +1486,21 @@ a.ui-page:hover {
 .ui-page-off {
   pointer-events: none;
   opacity: 40%;
+}
+.ui-textarea {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  border-color: var(--color-slate-300);
+  background-color: var(--color-white);
+  padding-inline: calc(var(--spacing) * 3);
+  padding-block: calc(var(--spacing) * 2);
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+  color: var(--color-slate-800);
+  min-height: 6rem;
+  font-family: inherit;
 }
 @property --tw-translate-x {
   syntax: "*";

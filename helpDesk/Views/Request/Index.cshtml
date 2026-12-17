@@ -14,7 +14,7 @@
     <select class="ui-input" asp-for="Category" asp-items="Html.GetEnumSelectList<TicketCategory>()"></select>
     <label asp-for="Subject"></label><input class="ui-input" asp-for="Subject" />
     <span asp-validation-for="Subject" class="err"></span>
-    <label asp-for="Description"></label><textarea class="ui-input" asp-for="Description" rows="5"></textarea>
+    <label asp-for="Description"></label><textarea class="ui-textarea" asp-for="Description" rows="5"></textarea>
     <span asp-validation-for="Description" class="err"></span>
     <input asp-for="Website" style="display:none" tabindex="-1" autocomplete="off" />
     <button type="submit" class="ui-btn ui-btn-primary">Submit request</button>
