@@ -20,10 +20,15 @@
             <label asp-for="Priority">Priority</label>
             <select asp-for="Priority" asp-items="Html.GetEnumSelectList<TicketPriority>()"></select>
         </div>
-        <div class="field">
-            <label asp-for="RequesterId">Requested by</label>
-            <select asp-for="RequesterId" asp-items="(SelectList)ViewBag.Requesters"></select>
-        </div>
+
+        @if (!User.IsStaff())
+            {
+                <div class="field">
+                    <label asp-for="RequesterId">Requested by</label>
+                    <select asp-for="RequesterId" asp-items="(SelectList)ViewBag.Requesters"></select>
+                </div>
+            }
+
         <div class="field full">
             <label asp-for="Description">What is happening?</label>
             <textarea asp-for="Description" placeholder="What you were doing, what you expected, and any error message you saw"></textarea>

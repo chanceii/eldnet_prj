@@ -2,6 +2,8 @@
 @{
     ViewData["Title"] = $"{Codes.ForTicket(Model.Id)} {Model.Subject}";
     var technicians = (List<AppUser>)ViewBag.Technicians;
+    var canWork = User.CanWork(Model);
+    var canComment = canWork || User.IsStaff();
 }
 <h2>@Codes.ForTicket(Model.Id) @Model.Subject</h2>
 <p class="sub">
@@ -46,7 +48,8 @@
                 </div>
                 <button type="submit">Add step</button>
             </form>
-
+            
+            @if(canWork){
             <hr />
 
             <form asp-action="SaveResolution" asp-route-id="@Model.Id" method="post">
@@ -56,6 +59,10 @@
                 </div>
                 <button type="submit">Save resolution</button>
             </form>
+            }else if (!string.IsNullOrWhiteSpace(Model.Resolution))
+            {
+                <p><strong>Resolution:</strong>@Model.Resolution</p>
+            }
         </div>
     </div>
 
@@ -68,6 +75,7 @@
                 <dt>Category</dt>
                 <dd>@Model.Category.GetDisplayName()</dd>
                 <dt>Created</dt>
+                <dt>Assigned to</dt><dd>@(Model.Technician?.FullName ?? "Unassigned")</dd>
                 <dd>@Model.CreatedAt.ToLocalTime().ToString("MMM d, h:mm tt")</dd>
                 @if (Model.ResolvedAt.HasValue)
                 {
@@ -96,29 +104,36 @@
             </ul>
         }
     </div>
+        
+        @if(canWork){
 
-        <form asp-action="Update" asp-route-id="@Model.Id" method="post" class="panel">
-            <h3>Manage ticket</h3>
-            <div class="field">
-                <label for="technicianId">Assigned technician</label>
-                <select id="technicianId" name="technicianId">
-                    <option value="">Unassigned</option>
-                    @foreach (var t in technicians)
+            <form asp-action="Update" asp-route-id="@Model.Id" method="post" class="panel">
+                <h3>Manage ticket</h3>
+                @if (User.IsAdmin())
                     {
-                        <option value="@t.Id" selected="@(Model.TechnicianId == t.Id)">@(t.FullName + (t.IsActive ? "" : " (inactive)"))</option>
-                    }
-                </select>
-            </div>
-            <div class="field">
-                <label for="status">Status</label>
-                <select id="status" name="status">
-                    @foreach (var s in Enum.GetValues<TicketStatus>())
-                    {
-                        <option value="@s" selected="@(Model.Status == s)">@s.GetDisplayName()</option>
-                    }
-                </select>
-            </div>
-            <button type="submit">Update ticket</button>
-        </form>
+                        <div class="field">
+                            <label for="technicianId">Assigned technician</label>
+                            <select id="technicianId" name="technicianId">
+                                <option value="">Unassigned</option>
+                                @foreach (var t in technicians)
+                                {
+                                    <option value="@t.Id" selected="@(Model.TechnicianId == t.Id)">@(t.FullName + (t.IsActive ? "" : " (inactive)"))</option>
+                                }
+                            </select>
+                         </div>
+                }
+                <div class="field">
+                    <label for="status">Status</label>
+                    <select id="status" name="status">
+                        @foreach (var s in Enum.GetValues<TicketStatus>())
+                        {
+                            <option value="@s" selected="@(Model.Status == s)">@s.GetDisplayName()</option>
+                        }
+                    </select>
+                </div>
+                <button type="submit">Update ticket</button>
+            </form>
+        }
+
     </div>
 </div>
