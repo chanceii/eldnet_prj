@@ -6,7 +6,7 @@ public static class DbSeeder
 {
     public static void Seed(HelpDeskDbContext db)
     {
-        Add("Maria Santos", "admin@helpdesk.test", "IT", UserRole.Admin);
+        Add("John Doe", "admin@helpdesk.test", "IT", UserRole.Admin);
         Add("Jose Reyes", "jose@helpdesk.test", "IT", UserRole.Technician);
         Add("Ana Cruz", "ana@helpdesk.test", "IT", UserRole.Technician);
         Add("Liza Bautista", "liza@helpdesk.test", "HR", UserRole.Staff);
