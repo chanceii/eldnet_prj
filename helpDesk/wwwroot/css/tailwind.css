@@ -1310,6 +1310,19 @@
     outline: 2px solid var(--color-brand-600);
     outline-offset: 2px;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    main {
+      animation: fade-in 200ms ease-out;
+    }
+    .ui-btn:active {
+      transform: scale(0.97);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
 }
 @property --tw-translate-x {
   syntax: "*";
