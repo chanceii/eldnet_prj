@@ -156,3 +156,23 @@
     min-height: 6rem;
     font-family: inherit;
 }
+
+.ui-switch {
+    appearance: none;
+    width: 2.75rem;
+    height: 1.5rem;
+    margin: 0;
+    border-radius: 9999px;
+    cursor: pointer;
+    background: radial-gradient(circle closest-side, #fff 70%, transparent 75%) left center / 1.5rem 100% no-repeat #cbd5e1;
+}
+
+    .ui-switch:checked {
+        background-position: right center;
+        background-color: var(--color-brand-600);
+    }
+
+    .ui-switch:focus-visible {
+        outline: 2px solid var(--color-brand-600);
+        outline-offset: 2px;
+    }

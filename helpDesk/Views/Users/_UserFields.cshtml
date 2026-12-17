@@ -1,0 +1,26 @@
+﻿@model AppUser
+<div class="grid gap-4 sm:grid-cols-2">
+    <div class="flex flex-col gap-1">
+        <label asp-for="FullName" class="font-medium">Full name</label>
+        <input asp-for="FullName" class="ui-input w-full" />
+        <span asp-validation-for="FullName" class="err text-red-700"></span>
+    </div>
+    <div class="flex flex-col gap-1">
+        <label asp-for="Email" class="font-medium">Email</label>
+        <input asp-for="Email" class="ui-input w-full" />
+        <span asp-validation-for="Email" class="err text-red-700"></span>
+    </div>
+    <div class="flex flex-col gap-1">
+        <label asp-for="Department" class="font-medium">Department</label>
+        <input asp-for="Department" class="ui-input w-full" />
+        <span asp-validation-for="Department" class="err text-red-700"></span>
+    </div>
+    <div class="flex flex-col gap-1">
+        <label asp-for="Role" class="font-medium">Role</label>
+        <select asp-for="Role" asp-items="Html.GetEnumSelectList<UserRole>()" class="ui-input w-full"></select>
+    </div>
+    <div class="flex items-center gap-3">
+        <input asp-for="IsActive" type="checkbox" class="ui-switch" data-testid="active-switch" />
+        <label asp-for="IsActive" class="font-medium">Active</label>
+    </div>
+</div>

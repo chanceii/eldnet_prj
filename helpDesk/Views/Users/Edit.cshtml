@@ -2,35 +2,16 @@
 @{
     ViewData["Title"] = "Edit user";
 }
-<h2>Edit user</h2>
-<p class="sub">Update contact details, department, role, or active status.</p>
-
-<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="panel">
-    <div class="grid">
-        <div class="field">
-            <label asp-for="FullName">Full name</label>
-            <input asp-for="FullName" />
-            <span asp-validation-for="FullName" class="err"></span>
+<div class="ui-clean mx-auto flex max-w-2xl flex-col gap-4">
+    <header>
+        <h1 class="m-0 text-2xl font-semibold text-slate-900">Edit user</h1>
+        <p class="m-0 mt-1 text-slate-500">Update contact details, department, role, or active status.</p>
+    </header>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="ui-card flex flex-col gap-4 p-5" data-testid="user-form">
+        <partial name="_UserFields" model="Model" />
+        <div class="flex gap-2">
+            <button type="submit" class="ui-btn ui-btn-primary">Save changes</button>
+            <a class="ui-btn ui-btn-secondary" asp-action="Index">Cancel</a>
         </div>
-        <div class="field">
-            <label asp-for="Email">Email</label>
-            <input asp-for="Email" />
-            <span asp-validation-for="Email" class="err"></span>
-        </div>
-        <div class="field">
-            <label asp-for="Department">Department</label>
-            <input asp-for="Department" />
-            <span asp-validation-for="Department" class="err"></span>
-        </div>
-        <div class="field">
-            <label asp-for="Role">Role</label>
-            <select asp-for="Role" asp-items="Html.GetEnumSelectList<UserRole>()"></select>
-        </div>
-        <div class="field">
-            <label asp-for="IsActive">Active</label>
-            <input asp-for="IsActive" type="checkbox" />
-        </div>
-    </div>
-    <button type="submit">Save changes</button>
-    <a class="btn ghost" asp-action="Index">Cancel</a>
-</form>
+    </form>
+</div>
