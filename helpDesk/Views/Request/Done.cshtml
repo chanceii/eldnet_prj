@@ -1,7 +1,7 @@
 ﻿@{
     Layout = "_PublicLayout"; ViewData["Title"] = "Request received";
 }
-<h1>Request received</h1>
+<h1 class="mt-0 text-2xl font-semibold"> Request </h1>
 @if (TempData["Code"] is string code)
 {
     <p>Save this code: <strong data-testid="request-code">@code</strong></p>

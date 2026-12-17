@@ -2,20 +2,20 @@
 @{
     Layout = "_PublicLayout"; ViewData["Title"] = "Request help";
 }
-<h1>Request help</h1>
-<form asp-action="Index" method="post" class="ui-card flex flex-col gap-3 p-4">
-    <label asp-for="Name"></label><input class="ui-input" asp-for="Name" />
-    <span asp-validation-for="Name" class="err"></span>
-    <label asp-for="Email"></label><input class="ui-input" asp-for="Email" />
-    <span asp-validation-for="Email" class="err"></span>
-    <label asp-for="Department"></label><input class="ui-input" asp-for="Department" />
-    <span asp-validation-for="Department" class="err"></span>
+<h1 class="mt-0 text-2xl font-semibold">Request help</h1>
+<form asp-action="Index" method="post" class="ui-card flex flex-col gap-3 p-4" data-testid="request-form">
+    <label asp-for="Name"></label><input class="ui-input w-full" asp-for="Name" />
+    <span asp-validation-for="Name" class="err text-red-700"></span>
+    <label asp-for="Email"></label><input class="ui-input w-full" asp-for="Email" />
+    <span asp-validation-for="Email" class="err text-red-700"></span>
+    <label asp-for="Department"></label><input class="ui-input w-full" asp-for="Department" />
+    <span asp-validation-for="Department" class="err text-red-700"></span>
     <label asp-for="Category"></label>
     <select class="ui-input" asp-for="Category" asp-items="Html.GetEnumSelectList<TicketCategory>()"></select>
-    <label asp-for="Subject"></label><input class="ui-input" asp-for="Subject" />
-    <span asp-validation-for="Subject" class="err"></span>
+    <label asp-for="Subject"></label><input class="ui-input w-full" asp-for="Subject" />
+    <span asp-validation-for="Subject" class="err text-red-700"></span>
     <label asp-for="Description"></label><textarea class="ui-textarea" asp-for="Description" rows="5"></textarea>
-    <span asp-validation-for="Description" class="err"></span>
+    <span asp-validation-for="Description" class="err text-red-700"></span>
     <input asp-for="Website" style="display:none" tabindex="-1" autocomplete="off" />
     <button type="submit" class="ui-btn ui-btn-primary">Submit request</button>
 </form>

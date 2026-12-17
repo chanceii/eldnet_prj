@@ -10,7 +10,8 @@
     <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
 </head>
 <body class="m-0 grid min-h-dvh place-items-center bg-slate-50 p-4 font-sans text-sm text-slate-800">
-    <main class="ui-card w-full max-w-sm p-6">
+    <main class="ui-clean ui-card mx-auto max-w-md p-6 text-center">
+        <h1 class="m-0 mb-4 text-xl font-semibold">Log in</h1>
         @if (ViewBag.Error is string error)
         {
             <p class="text-red-700" role="alert" data-testid="signin-error">@error</p>

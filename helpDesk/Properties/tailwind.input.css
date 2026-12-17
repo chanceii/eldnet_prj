@@ -31,7 +31,7 @@
 @layer neutralize {
     body, #nav-toggle, #app-sidebar, #app-sidebar *:not(svg, svg *),
     #app-topbar, #app-topbar *:not(svg, svg *), #app-overlay, #app-main,
-    #app-main .ui-clean, #app-main .ui-clean *:not(svg, svg *) {
+    .ui-clean, .ui-clean *:not(svg, svg *) {
         all: revert;
         box-sizing: border-box;
     }

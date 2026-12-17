@@ -2,10 +2,10 @@
 @{
     Layout = "_PublicLayout"; ViewData["Title"] = "Check status";
 }
-<h1>Check status</h1>
-<form asp-action="Status" method="post" class="ui-card flex flex-col gap-3 p-4">
-    <label for="code">Request code</label><input class="ui-input" id="code" name="code" required />
-    <label for="email">Email</label><input class="ui-input" id="email" name="email" type="email" required />
+<h1 class="mt-0 text-2xl font-semibold"> Check status</h1>
+<form asp-action="Status" method="post" class="ui-card flex flex-col gap-3 p-4" data-testid="status-form">
+    <label for="code">Request code</label><input class="ui-input w-full" id="code" name="code" required />
+    <label for="email">Email</label><input class="ui-input w-full" id="email" name="email" type="email" required />
     <button type="submit" class="ui-btn ui-btn-primary">Check</button>
 </form>
 @if (ViewBag.Error is string error)
