@@ -8,7 +8,7 @@ public class TicketDetailsPage : BasePage
 
     public string CurrentId => Regex.Match(Page.Url, @"/Tickets/Details/(\d+)").Groups[1].Value;
 
-    public ILocator Heading => Page.Locator("h2");
+    public ILocator Heading => Page.Locator("#app-main h1");
     public ILocator StatusTag => Page.Locator("span.tag[class*=' s-']");
     public ILocator PriorityTag => Page.Locator("span.tag[class*=' p-']");
     public ILocator Details => Page.Locator("dl");
