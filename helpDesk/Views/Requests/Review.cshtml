@@ -1,0 +1,36 @@
+﻿@model TicketRequest
+@{
+    ViewData["Title"] = Codes.ForRequest(Model.Id);
+}
+<h1>@Codes.ForRequest(Model.Id) @Model.Subject</h1>
+<p>@Model.Name (@Model.Email), @Model.Department, @Model.Category.GetDisplayName()</p>
+<p>@Model.Description</p>
+@if (TempData["Error"] is string error)
+{
+    <p class="err" id="form-error" role="alert">@error</p>
+}
+@if (Model.Status == RequestStatus.Pending)
+{
+    <form asp-action="Convert" asp-route-id="@Model.Id" method="post" class="ui-card mb-3 p-4">
+        <label for="priority">Priority</label>
+        <select class="ui-input" id="priority" name="priority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+        </select>
+        <button type="submit" class="ui-btn ui-btn-primary">Convert to ticket</button>
+    </form>
+    <form asp-action="Reject" asp-route-id="@Model.Id" method="post" class="ui-card p-4">
+        <label for="reason">Reason</label>
+        <input class="ui-input" id="reason" name="reason" maxlength="500" />
+        <button type="submit" class="ui-btn ui-btn-secondary">Reject request</button>
+    </form>
+}
+else
+{
+    <p data-testid="request-status">@Model.Status</p>
+    if (Model.TicketId != null)
+    {
+        <a asp-controller="Tickets" asp-action="Details" asp-route-id="@Model.TicketId">@Codes.ForTicket(Model.TicketId.Value)</a>
+    }
+}

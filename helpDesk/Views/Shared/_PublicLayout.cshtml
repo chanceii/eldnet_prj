@@ -1,0 +1,18 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - IT Help Desk</title>
+    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
+</head>
+<body class="m-0 min-h-dvh bg-slate-50 font-sans text-sm text-slate-800">
+    <header class="flex flex-wrap gap-4 border-b border-slate-200 bg-white px-4 py-3">
+        <strong class="mr-auto">IT Help Desk</strong>
+        <a asp-controller="Request" asp-action="Index">New request</a>
+        <a asp-controller="Request" asp-action="Status">Check status</a>
+        <a asp-controller="Account" asp-action="SignIn">Staff sign in</a>
+    </header>
+    <main class="mx-auto max-w-lg p-4">@RenderBody()</main>
+</body>
+</html>
