@@ -1,8 +1,8 @@
-@layer theme, base, legacy, neutralize,components, utilities;
+@layer theme, base, components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities);
-@import "../wwwroot/css/site.css" layer(legacy);
 
 @source "../Views";
 @source "../wwwroot/js";
@@ -23,25 +23,11 @@
     --color-pr-low: #5d6b78;
 }
 
-@layer base {
-    *, ::before, ::after {
-        box-sizing: border-box;
-    }
-}
-@layer neutralize {
-    body, #nav-toggle, #app-sidebar, #app-sidebar *:not(svg, svg *),
-    #app-topbar, #app-topbar *:not(svg, svg *), #app-overlay, #app-main,
-    .ui-clean, .ui-clean *:not(svg, svg *) {
-        all: revert;
-        box-sizing: border-box;
-    }
-
-        /* the old site.css styles every <nav> as a dark sidebar */
-        #app-main nav, #app-main nav * {
-            all: revert;
-        }
-}
 @layer components{
+
+    .err {
+        @apply text-sm text-red-700;
+    }
 
     .ui-btn {
         @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 text-sm font-semibold no-underline transition-colors;

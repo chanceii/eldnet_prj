@@ -6,7 +6,7 @@
     <h1 class="m-0 text-2xl font-semibold text-slate-900">@Codes.ForRequest(Model.Id) @Model.Subject</h1>
     <section class="ui-card p-5">
         <p class="mt-0 text-slate-500">@Model.Name (@Model.Email), @Model.Department, @Model.Category.GetDisplayName()</p>
-        <p class="mb-0 whitespace-pre-line">@Model.Description</p>
+        <p class="mb-0 whitespace-pre-line mt-3">@Model.Description</p>
     </section>
     @if (TempData["Error"] is string error)
     {
